@@ -1,0 +1,10 @@
+
+body.sb9-hidden *,
+body.sb9-hidden *::before,
+body.sb9-hidden *::after { animation-play-state: paused !important; }
+img { content-visibility: auto; }
+.view-page:not(.active) { content-visibility: auto; contain-intrinsic-size: 1px 1000px; }
+* { -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,105 @@
+
+/* ===== APP DOWNLOAD POPUP — NEW DESIGN (app.popup.1) ===== */
+#app-download-popup{
+  position:fixed !important;
+  bottom:0 !important;
+  left:0 !important;
+  right:0 !important;
+  width:100% !important;
+  max-width:380px !important;
+  margin:0 auto !important;
+  display:block !important;
+  background:#ffffff !important;
+  border:none !important;
+  border-radius:22px 22px 0 0 !important;
+  padding:15px 15px 18px !important;
+  box-shadow:0 -8px 30px rgba(0,0,0,.35) !important;
+  z-index:10100;
+  text-align:left;
+  font-family:'Roboto','Noto Sans Bengali',sans-serif;
+  transform:translateY(108%);
+  transition:transform .6s cubic-bezier(.16,1,.3,1), opacity .45s ease, visibility .6s;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  overflow:hidden;
+  will-change:transform,opacity;
+}
+#app-download-popup.active{
+  display:block !important;
+  transform:translateY(0) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:auto !important;
+  animation:none !important;
+}
+#app-download-popup .app-pop1-close{
+  position:absolute;
+  top:14px;right:14px;
+  width:32px;height:32px;
+  border-radius:50%;
+  border:none;
+  background:#f1f1f1;
+  color:#555;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  z-index:5;
+}
+#app-download-popup .app-pop1-close svg{width:16px;height:16px;stroke:#555;stroke-width:2.2;stroke-linecap:round}
+#app-download-popup .app-pop1-banner{position:relative;margin-bottom:17px}
+#app-download-popup .app-pop1-banner-img{width:100%;border-radius:14px;display:block;height:auto;max-height:148px;object-fit:cover}
+#app-download-popup .app-pop1-logo{
+  position:absolute;bottom:-13px;right:20px;
+  width:54px;height:54px;border-radius:11px;
+  box-shadow:0 4px 10px rgba(0,0,0,.3);
+  background:#fff;object-fit:cover;
+  animation:appPop1Wiggle 4s infinite;
+}
+@keyframes appPop1Wiggle{
+  0%,85%{transform:rotate(0deg)}
+  88%{transform:rotate(-10deg)}
+  91%{transform:rotate(10deg)}
+  94%{transform:rotate(-10deg)}
+  97%{transform:rotate(10deg)}
+  100%{transform:rotate(0deg)}
+}
+#app-download-popup .app-pop1-title{text-align:center;margin-bottom:13px}
+#app-download-popup .app-pop1-title h2{font-size:19px;color:#000;margin:0 0 3px;font-weight:700}
+#app-download-popup .app-pop1-title p{font-size:13px;color:#555;margin:0}
+#app-download-popup .app-pop1-tabs{display:flex;background:#e5e5ea;border-radius:11px;padding:4px;margin-bottom:14px}
+#app-download-popup .app-pop1-tab{
+  flex:1;display:flex;justify-content:center;align-items:center;
+  padding:9px;font-size:14px;font-weight:600;color:#000;
+  border-radius:10px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.1);
+}
+#app-download-popup .app-pop1-tab-logo{width:24px;height:24px;border-radius:6px;margin-right:8px;object-fit:cover}
+#app-download-popup .app-pop1-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:15px}
+#app-download-popup .app-pop1-details{
+  display:flex;align-items:center;background:#f7f7f9;
+  padding:6px 20px 6px 6px;border-radius:30px;flex-grow:1;
+}
+#app-download-popup .app-pop1-details img{width:40px;height:40px;border-radius:10px;margin-right:12px;object-fit:cover}
+#app-download-popup .app-pop1-details span{font-size:16px;font-weight:700;color:#000}
+#app-download-popup .app-pop1-support{
+  width:48px;height:48px;background:#79a6fa;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;flex:0 0 48px;
+}
+@keyframes appPop1Pulse{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+#app-download-popup .app-pop1-install{
+  width:100%;background:#3b66f5;color:#fff;border:none;border-radius:25px;
+  padding:11px;font-size:15px;font-weight:600;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;
+  margin-bottom:12px;box-shadow:0 4px 10px rgba(59,102,245,.3);
+  animation:appPop1Pulse 2s infinite ease-in-out;
+}
+#app-download-popup .app-pop1-instructions h3{font-size:14px;color:#111;margin:0 0 7px;font-weight:700}
+#app-download-popup .app-pop1-instructions ol{padding-left:20px;color:#555;font-size:13px;line-height:1.55;margin:0 0 10px}
+#app-download-popup .app-pop1-verified{
+  display:flex;align-items:center;gap:10px;background:#f0fdf4;
+  padding:12px;border-radius:10px;font-size:12.5px;color:#374151;font-weight:500;margin-bottom:10px;
+}
+@media (max-width:380px){
+  #app-download-popup .app-pop1-title h2{font-size:19px}
+  #app-download-popup .app-pop1-banner-img{max-height:140px}
+  #app-download-popup .app-pop1-logo{width:54px;height:54px;bottom:-12px}
+}

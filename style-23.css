@@ -1,0 +1,53 @@
+
+        /* ---- 4) Golden egg popup: top award image & middle eggs image slightly bigger ---- */
+        .ck-egg-award img {
+            width: 90% !important;
+            max-width: 340px !important;
+        }
+        .ck-egg-eggs {
+            width: 90% !important;
+            max-width: 345px !important;
+        }
+
+        /* ---- 5) Quick Menu drawer: light pill shapes on the LEFT corners —
+                   one at the very top, one at the very bottom (no glow) ---- */
+        .side-menu-drawer::before,
+        .side-menu-drawer::after {
+            content: '';
+            position: absolute;
+            left: -6px;
+            width: 12px;
+            height: 56px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #ffffff, #d7eef0);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .22);
+            pointer-events: none;
+            z-index: 5;
+        }
+        .side-menu-drawer::before { top: 10px; }
+        .side-menu-drawer::after { bottom: 10px; }
+
+        /* ---- 7) Sub-page headers: title stays on one line, centered (never under Back) ---- */
+        .dep-header .header-title,
+        .neon-gold-header .header-title {
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            max-width: calc(100% - 130px) !important;
+            padding: 0 4px !important;
+            line-height: 1.2 !important;
+            vertical-align: middle !important;
+        }
+        /* Customer Support header specific */
+        #page-support .dep-header {
+            padding: 15px 8px !important;
+        }
+        #page-support .dep-header .header-title {
+            max-width: calc(100% - 100px) !important;
+            font-size: 15px !important;
+        }
+        .neon-gold-header {
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+        }
+    

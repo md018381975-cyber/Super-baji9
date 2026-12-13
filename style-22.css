@@ -1,0 +1,13 @@
+
+        .ck-actions .ck-action .ck-action-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            display: block;
+            flex: 0 0 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .22);
+        }
+        @media (max-width: 380px) {
+            .ck-actions .ck-action .ck-action-icon { width: 18px; height: 18px; flex-basis: 18px; }
+        }
+    

@@ -1,0 +1,56 @@
+
+        /* ---- 1) Hamburger (3 lines): premium 3D button ---- */
+        .home-header-small .hamburger {
+            flex-shrink: 0 !important;
+            width: 42px !important;
+            height: 42px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border-radius: 13px !important;
+            background: linear-gradient(145deg, #2c2450 0%, #1c1438 60%, #120b28 100%) !important;
+            box-shadow:
+                0 7px 14px rgba(0, 0, 0, .42),
+                0 2px 4px rgba(0, 0, 0, .26),
+                inset 0 2px 0 rgba(255, 255, 255, .18),
+                inset 0 -4px 8px rgba(0, 0, 0, .40) !important;
+            border: 1px solid rgba(168, 85, 247, .38) !important;
+            color: #ffffff !important;
+            font-size: 18px !important;
+            cursor: pointer !important;
+            transition: transform .18s ease, box-shadow .18s ease !important;
+            position: relative !important;
+            z-index: 2 !important;
+        }
+        .home-header-small .hamburger:active {
+            transform: scale(.93) !important;
+            box-shadow:
+                0 3px 7px rgba(0, 0, 0, .35),
+                inset 0 2px 6px rgba(0, 0, 0, .45) !important;
+        }
+
+        /* ---- 2) Bottom nav icons (Home / Promo / Invite / Account): slightly bigger,
+                   but still smaller than the center deposit (65px) ---- */
+        .bottom-nav .nav-item img {
+            width: 56px !important;
+            height: 56px !important;
+            border-radius: 17px !important;
+            padding: 9px !important;
+        }
+        @media (max-width: 400px) {
+            .bottom-nav .nav-item img { width: 50px !important; height: 50px !important; padding: 8px !important; }
+        }
+
+        /* ---- 3) Withdrawal balance card: remove the dark inner shadows that showed
+                   as dark patches inside the card; keep the clean outer 3D depth ---- */
+        #page-withdrawal .wd-balance-3d {
+            box-shadow:
+                0 14px 26px rgba(0, 0, 0, .45),
+                0 4px 8px rgba(0, 0, 0, .28),
+                inset 0 2px 0 rgba(255, 255, 255, .10) !important;
+        }
+        #page-withdrawal .wd-balance-3d h3 {
+            color: #00e07a !important;
+            text-shadow: none !important;
+        }
+    

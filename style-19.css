@@ -1,0 +1,179 @@
+
+        /* ============================================================
+           BOTTOM NAVIGATION — PREMIUM 3D DESIGN (from nav.ck111.html)
+           Applied with !important to override all older nav styles.
+           ============================================================ */
+        .bottom-nav {
+            position: fixed !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            background: linear-gradient(145deg, #1f2840, #1a2135) !important;
+            display: flex !important;
+            justify-content: space-around !important;
+            align-items: center !important;
+            padding: 12px 0 calc(15px + env(safe-area-inset-bottom, 0px)) 0 !important;
+            border-radius: 35px 35px 0 0 !important;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.4) !important;
+            z-index: 1000 !important;
+            border-top: none !important;
+            backdrop-filter: none !important;
+        }
+        .bottom-nav .center-bg { display: none !important; }
+
+        .bottom-nav .nav-item {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-decoration: none !important;
+            color: #7a8ba8 !important;
+            font-size: 13px !important;
+            font-weight: bold !important;
+            flex: 1 !important;
+            width: auto !important;
+            min-width: 0 !important;
+            height: auto !important;
+            position: relative !important;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            -webkit-tap-highlight-color: transparent !important;
+            outline: none !important;
+            user-select: none !important;
+            transform: none !important;
+        }
+        .bottom-nav .nav-item:hover,
+        .bottom-nav .nav-item:active { transform: none !important; }
+
+        .bottom-nav .nav-item img {
+            width: 40px !important;
+            height: 40px !important;
+            margin: 0 0 6px 0 !important;
+            border-radius: 14px !important;
+            padding: 6px !important;
+            background: linear-gradient(145deg, #222c45, #1d253b) !important;
+            box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4), -4px -4px 8px rgba(255, 255, 255, 0.03) !important;
+            transition: all 0.3s ease !important;
+            border: 1px solid transparent !important;
+            position: static !important;
+            bottom: auto !important;
+            left: auto !important;
+            transform: none !important;
+            filter: none !important;
+            z-index: auto !important;
+            display: block !important;
+        }
+        .bottom-nav .nav-item:active img { transform: scale(0.92) !important; }
+
+        .bottom-nav .nav-item.active {
+            color: #00f3ff !important;
+            text-shadow: none !important;
+            transform: translateY(-3px) !important;
+        }
+        .bottom-nav .nav-item.active img {
+            background: linear-gradient(145deg, #1a243b, #12192b) !important;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4), inset 2px 2px 5px rgba(0, 0, 0, 0.5) !important;
+            border: 1px solid transparent !important;
+            transform: none !important;
+            scale: none !important;
+        }
+        .bottom-nav .nav-item.active span { color: #00f3ff !important; }
+        /* Remove the previous top pill indicator (new design uses lift + color) */
+        .bottom-nav .nav-item.active::before { display: none !important; content: none !important; }
+
+        /* ---- Center deposit item ---- */
+        .bottom-nav .nav-item.center {
+            color: #3498db !important;
+            transform: translateY(-12px) !important;
+        }
+        .bottom-nav .nav-item.center .premium-svg {
+            width: 65px !important;
+            height: 65px !important;
+            border-radius: 18px !important;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3) !important;
+            margin-bottom: 8px !important;
+            z-index: 10 !important;
+            transition: all 0.3s ease !important;
+            background-color: transparent !important;
+            position: static !important;
+            transform: none !important;
+        }
+        .bottom-nav .nav-item.center:active .premium-svg {
+            transform: scale(0.92) !important;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4) !important;
+        }
+        .bottom-nav .nav-item.center.active {
+            color: #00f3ff !important;
+            text-shadow: none !important;
+            transform: translateY(-16px) !important;
+        }
+        .bottom-nav .nav-item.center.active .premium-svg {
+            box-shadow: 0 14px 20px rgba(0, 0, 0, 0.35) !important;
+        }
+        /* Center deposit <img decoding="async" loading="lazy"> styling */
+        .bottom-nav .nav-item.center img {
+            display: block !important;
+            width: 65px !important;
+            height: 65px !important;
+            object-fit: contain !important;
+            border-radius: 0 !important;
+            background-color: transparent !important;
+            margin: 0 0 8px 0 !important;
+            position: static !important;
+            transform: none !important;
+            bottom: auto !important;
+            left: auto !important;
+            z-index: 10 !important;
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35)) !important;
+            transition: all 0.3s ease !important;
+        }
+        .bottom-nav .nav-item.center:active img {
+            transform: scale(0.92) !important;
+        }
+
+        @media (max-width: 400px) {
+            .bottom-nav .nav-item { font-size: 11px !important; }
+            .bottom-nav .nav-item img { width: 35px !important; height: 35px !important; }
+            .bottom-nav .nav-item.center .premium-svg { width: 55px !important; height: 55px !important; }
+            .bottom-nav .nav-item.center img { width: 55px !important; height: 55px !important; }
+            .bottom-nav .nav-item.center { transform: translateY(-8px) !important; }
+            .bottom-nav .nav-item.center.active { transform: translateY(-12px) !important; }
+        }
+
+        /* Room for the taller nav so content never hides behind it */
+        #homeWrapper { padding-bottom: 96px !important; }
+
+        /* ============================================================
+           HOME TOP DEPOSIT / WITHDRAW BUTTONS — 3D PREMIUM
+           ============================================================ */
+        .h-action-btn {
+            background: linear-gradient(180deg, #00e05a 0%, #00c74a 55%, #009e3c 100%) !important;
+            border: 2px solid #135c2e !important;
+            box-shadow:
+                0 8px 16px rgba(0, 0, 0, .38),
+                0 3px 6px rgba(0, 0, 0, .22),
+                inset 0 2px 0 rgba(255, 255, 255, .38),
+                inset 0 -4px 8px rgba(0, 0, 0, .28) !important;
+        }
+        .h-action-btn.wd-red {
+            background: linear-gradient(180deg, #ff1a4d 0%, #ff0033 55%, #c90028 100%) !important;
+            border-color: #7a0019 !important;
+            box-shadow:
+                0 8px 16px rgba(0, 0, 0, .38),
+                0 3px 6px rgba(0, 0, 0, .22),
+                inset 0 2px 0 rgba(255, 255, 255, .30),
+                inset 0 -4px 8px rgba(0, 0, 0, .30) !important;
+        }
+
+        /* ---- Account page 3 action buttons also 3D ---- */
+        .ck-action {
+            background: linear-gradient(160deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.45) 60%, rgba(220,235,232,.55) 100%) !important;
+            border: 1px solid rgba(255, 255, 255, .95) !important;
+            box-shadow:
+                0 7px 14px rgba(0, 0, 0, .18),
+                0 2px 4px rgba(0, 0, 0, .10),
+                inset 0 2px 0 #ffffff,
+                inset 0 -3px 6px rgba(0, 90, 80, .10) !important;
+        }
+    

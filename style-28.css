@@ -1,0 +1,68 @@
+
+/* Auth gate: do not show the fixed menu on guest, login or registration screens. */
+html body .bottom-nav.nav-hidden,
+html body.ck-guest .bottom-nav {
+  display: none !important; visibility: hidden !important; opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Fixed bottom menu is outside #homeWrapper to avoid clipping on mobile WebViews */
+#homeWrapper { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
+.bottom-nav {
+  position: fixed !important;
+  left: 0 !important; right: 0 !important; bottom: 0 !important;
+  width: 100% !important; min-height: 82px !important; height: auto !important;
+  box-sizing: border-box !important;
+  display: flex !important; align-items: center !important; justify-content: space-around !important;
+  gap: 2px !important;
+  padding: 8px 5px calc(9px + env(safe-area-inset-bottom, 0px)) !important;
+  margin: 0 !important;
+  background: linear-gradient(110deg, #101a32 0%, #17223b 48%, #351522 100%) !important;
+  border: 1px solid rgba(190, 65, 78, .42) !important;
+  border-bottom: 0 !important; border-radius: 20px 20px 0 0 !important;
+  box-shadow: 0 -7px 24px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  z-index: 2147483000 !important;
+  isolation: isolate !important;
+}
+.bottom-nav.nav-hidden {
+  display: none !important; visibility: hidden !important; opacity: 0 !important;
+  pointer-events: none !important;
+}
+body.ck-guest .bottom-nav {
+  display: none !important;
+}
+.bottom-nav .nav-item {
+  display: flex !important; flex: 1 1 20% !important; min-width: 0 !important;
+  flex-direction: column !important; align-items: center !important; justify-content: center !important;
+  gap: 4px !important; color: #c2c9d8 !important;
+  text-decoration: none !important; text-align: center !important;
+  font-size: 11px !important; font-weight: 700 !important; line-height: 1.1 !important;
+  padding: 3px 1px !important; border-radius: 12px !important;
+  white-space: nowrap !important;
+}
+.bottom-nav .nav-item img {
+  display: block !important; width: 39px !important; height: 39px !important;
+  object-fit: contain !important; margin: 0 !important; padding: 3px !important;
+  border-radius: 10px !important; background: rgba(255,255,255,.045) !important;
+  box-shadow: 0 2px 7px rgba(0,0,0,.24) !important;
+}
+.bottom-nav .nav-item.active {
+  color: #fff !important; background: rgba(180, 43, 63, .18) !important;
+}
+.bottom-nav .nav-item.active span {
+  color: #ffb7c1 !important; text-shadow: 0 0 8px rgba(225,65,87,.24) !important;
+}
+.bottom-nav .nav-item.center { transform: none !important; }
+.bottom-nav .nav-item.center img {
+  width: 43px !important; height: 43px !important; padding: 2px !important;
+  background: rgba(180,43,63,.12) !important; box-shadow: none !important;
+}
+@media (max-width: 380px) {
+  .bottom-nav { min-height: 76px !important; }
+  .bottom-nav .nav-item { font-size: 10px !important; }
+  .bottom-nav .nav-item img { width: 35px !important; height: 35px !important; }
+  .bottom-nav .nav-item.center img { width: 39px !important; height: 39px !important; }
+}
+button, a, [role="button"], .game-card, .game-platform-item {
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}

@@ -1,0 +1,8 @@
+
+/* Requested home-screen controls: keep the bottom navigation and floating shortcuts visible on Home. */
+#homeView.active ~ .bottom-nav, .bottom-nav:not(.nav-hidden) { display:flex !important; visibility:visible !important; opacity:1 !important; }
+#homeView.active ~ .floating-social, .floating-social:not(.floating-hidden) { display:flex !important; visibility:visible !important; opacity:1 !important; pointer-events:auto !important; }
+.floating-social .floating-gif-wrapper { cursor:pointer !important; pointer-events:auto !important; }
+.floating-social .floating-gif-wrapper:active { transform:scale(.94); }
+.bottom-nav { z-index:1200 !important; padding-bottom:calc(8px + env(safe-area-inset-bottom, 0px)) !important; }
+.floating-social { z-index:1201 !important; bottom:calc(100px + env(safe-area-inset-bottom, 0px)) !important; }

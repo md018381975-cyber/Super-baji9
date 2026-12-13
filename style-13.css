@@ -1,0 +1,114 @@
+
+        /* ---- Game logo shine: every 2.5s, smooth & premium, more visible ---- */
+        .game-card::after {
+            animation-duration: 2.5s !important;
+            animation-delay: 0s !important;
+            opacity: .5 !important;
+            animation-timing-function: cubic-bezier(.25, .1, .25, 1) !important;
+            background: linear-gradient(115deg, transparent 0%, transparent 30%, rgba(255,255,255,.28) 42%, rgba(255,255,255,.55) 50%, rgba(255,255,255,.24) 58%, transparent 70%, transparent 100%) !important;
+        }
+        @keyframes premiumGameShine {
+            0%, 55% { transform: translateX(-130%) skewX(-16deg); opacity: 0; }
+            66% { opacity: .5; }
+            90% { transform: translateX(130%) skewX(-16deg); opacity: .35; }
+            100% { transform: translateX(130%) skewX(-16deg); opacity: 0; }
+        }
+
+        /* ---- Bonus popups: buttery-smooth open (no lag) ---- */
+        #app-download-popup { will-change: transform, opacity; backface-visibility: hidden; }
+        #overlay .popup, #overlayDeposit .deposit-popup { will-change: transform, opacity; backface-visibility: hidden; }
+        #overlay .popup { transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .3s ease !important; }
+        #app-download-popup { transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .35s ease !important; }
+
+        /* ---- Guest mode UI ---- */
+        .guest-auth-btns { display: flex; gap: 8px; align-items: center; flex: 0 0 auto; }
+        .guest-auth-btn {
+            border-radius: 50px; padding: 8px 16px; font-size: 13px; font-weight: 800;
+            cursor: pointer; border: none; font-family: inherit; white-space: nowrap;
+            transition: transform .15s ease;
+        }
+        .guest-auth-btn:active { transform: scale(.95); }
+        .guest-login-btn {
+            background: #ff0033; color: #ffffff;
+            border: 2px solid #ff6b85;
+            box-shadow: 0 0 16px rgba(255, 0, 51, .5), inset 0 1px 0 rgba(255,255,255,.35);
+            animation: pulseActionBtnRed 2s infinite;
+        }
+        .guest-reg-btn {
+            background: #00c74a; color: #ffffff;
+            border: 2px solid #135c2e;
+            box-shadow: 0 0 14px rgba(0, 255, 85, .3), inset 0 1px 0 rgba(255,255,255,.35);
+            animation: pulseHomeBtn 2s infinite;
+        }
+        /* Keep the five-item bottom navigation visible on the home screen,
+           including guest mode; the top header/menu remains unchanged. */
+        body.ck-guest .user-info-h,
+        body.ck-guest .hamburger,
+        body.ck-guest .home-action-buttons {
+            display: none !important;
+        }
+        body.ck-guest #guestAuthBtns { display: flex !important; }
+        @media (max-width: 380px) {
+            .guest-auth-btn { padding: 7px 12px; font-size: 12px; }
+        }
+
+        /* ---- My Account page: scroll locked (inner pages still scroll) ---- */
+        #mainDashboard.ck-acct { height: 100vh; overflow-y: hidden; }
+        #mainDashboard.ck-acct .ck-head-bg { padding-bottom: 14px; }
+        #mainDashboard.ck-acct .ck-profile { margin: -14px 12px 0; padding: 15px; }
+        #mainDashboard.ck-acct .ck-avatar { width: 78px; height: 78px; }
+        #mainDashboard.ck-acct .ck-username { font-size: 19px; }
+        #mainDashboard.ck-acct .ck-nickname { font-size: 13px; }
+        #mainDashboard.ck-acct .ck-joined { font-size: 12.5px; }
+        #mainDashboard.ck-acct .ck-vip-badge { font-size: 12px; padding: 5px 13px; }
+        #mainDashboard.ck-acct .ck-balance { font-size: 25px; }
+        #mainDashboard.ck-acct .ck-balance-row { margin-top: 13px; }
+        #mainDashboard.ck-acct .ck-actions { margin-top: 13px; }
+        #mainDashboard.ck-acct .ck-action { font-size: 13px; padding: 11px 0; }
+        #mainDashboard.ck-acct .ck-divider { margin: 18px 12px 2px; }
+        #mainDashboard.ck-acct .ck-grid { padding: 20px 12px 6px; gap: 16px 9px; }
+        #mainDashboard.ck-acct .ck-icp { width: 50px; height: 50px; border-radius: 14px; }
+        #mainDashboard.ck-acct .ck-icp i { font-size: 21px; }
+        #mainDashboard.ck-acct .ck-ic-label { font-size: 11.5px; }
+
+        /* ---- Deposit amount like icon: neon red, tiny ---- */
+        .dep-amount-btn i,
+        #page-deposit .dep-amount-btn i {
+            color: #ff0033 !important;
+            font-size: 8px !important;
+            text-shadow: 0 0 6px rgba(255, 0, 51, .9);
+        }
+
+        /* ---- 3D premium method selectors (bKash / Nagad — deposit + withdrawal) ---- */
+        #page-deposit .dep-method-card,
+        #page-withdrawal .wg-item {
+            background: linear-gradient(160deg, #ffffff 0%, #eef2f7 55%, #dde4ee 100%) !important;
+            border: 1.5px solid #cfd8e3 !important;
+            box-shadow:
+                0 7px 14px rgba(15, 23, 42, .16),
+                0 2px 4px rgba(15, 23, 42, .10),
+                inset 0 1px 0 #ffffff,
+                inset 0 -3px 6px rgba(15, 23, 42, .07) !important;
+            transform: translateY(-2px) !important;
+            transition: all .25s ease !important;
+        }
+        #page-deposit .dep-method-card img,
+        #page-withdrawal .wg-item img {
+            filter: drop-shadow(0 3px 5px rgba(15, 23, 42, .35));
+        }
+        #page-deposit .dep-method-card.active,
+        #page-withdrawal .wg-item.green-active {
+            background: linear-gradient(160deg, #f2fff8 0%, #d9f7e9 60%, #bdefd8 100%) !important;
+            border: 2px solid #00d589 !important;
+            box-shadow:
+                0 12px 22px rgba(0, 213, 137, .30),
+                0 3px 6px rgba(0, 150, 90, .15),
+                inset 0 1px 0 #ffffff,
+                inset 0 -3px 6px rgba(0, 120, 70, .10) !important;
+            transform: translateY(-6px) scale(1.03) !important;
+        }
+        #page-deposit .dep-method-card:active,
+        #page-withdrawal .wg-item:active {
+            transform: translateY(0) scale(.98) !important;
+        }
+    

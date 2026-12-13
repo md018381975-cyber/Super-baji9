@@ -1,0 +1,37 @@
+
+        /* ---- 1) Remove the logo's purple glow / background effect so it blends
+                 with the header background ---- */
+        .home-header-logo {
+            filter: none !important;
+            -webkit-filter: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+
+        /* ---- 2) Shine stays INSIDE the logo only:
+                 shrink .header-left to exactly the logo size so the overlay
+                 never spills outside ---- */
+        .home-header-small .header-left {
+            flex: 0 0 auto !important;
+            width: fit-content !important;
+            max-width: 50vw !important;
+            overflow: hidden !important;
+            border-radius: 8px !important;
+        }
+
+        /* ---- 3) Smoother, softer logo shine (4s, gentle ease-in-out fade) ---- */
+        .home-header-small .header-left::after {
+            width: 60% !important;
+            background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, .14) 42%, rgba(255, 255, 255, .30) 50%, rgba(255, 255, 255, .14) 58%, transparent 100%) !important;
+            animation: ckLogoShineSmooth 4s ease-in-out infinite !important;
+            border-radius: 8px !important;
+        }
+        @keyframes ckLogoShineSmooth {
+            0% { transform: translateX(-160%) skewX(-14deg); opacity: 0; }
+            4% { opacity: 0; }
+            8% { opacity: .85; }
+            26% { transform: translateX(300%) skewX(-14deg); opacity: 0; }
+            100% { transform: translateX(300%) skewX(-14deg); opacity: 0; }
+        }
+    

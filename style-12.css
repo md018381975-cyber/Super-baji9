@@ -1,0 +1,29 @@
+
+        /* Game logo shine: now sweeps every ~4.2s with a richer premium gloss
+           (overrides the older 12s/14s rare timing). */
+        .game-card::after {
+            animation-duration: 4.2s !important;
+            animation-delay: 0s !important;
+            opacity: .3 !important;
+            background: linear-gradient(115deg, transparent 0%, transparent 34%, rgba(255,255,255,.20) 44%, rgba(255,255,255,.42) 50%, rgba(255,255,255,.18) 56%, transparent 66%, transparent 100%) !important;
+        }
+        @keyframes premiumGameShine {
+            0%, 68% { transform: translateX(-130%) skewX(-16deg); opacity: 0; }
+            76% { opacity: .32; }
+            94% { transform: translateX(130%) skewX(-16deg); opacity: .22; }
+            100% { transform: translateX(130%) skewX(-16deg); opacity: 0; }
+        }
+        /* App download popup: slightly smaller overall */
+        #app-download-popup .app-pop1-details { padding: 5px 16px 5px 5px; }
+        #app-download-popup .app-pop1-details img { width: 36px; height: 36px; margin-right: 10px; }
+        #app-download-popup .app-pop1-details span { font-size: 15px; }
+        #app-download-popup .app-pop1-support { width: 42px; height: 42px; flex-basis: 42px; }
+        #app-download-popup .app-pop1-row { margin-bottom: 12px; gap: 12px; }
+        #app-download-popup .app-pop1-verified { padding: 10px; font-size: 12px; margin-bottom: 8px; }
+        #app-download-popup .app-pop1-verified svg { width: 18px; height: 18px; }
+        /* Golden egg popup: transparent card over the dark blurred overlay */
+        #overlayDeposit .deposit-popup {
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+    

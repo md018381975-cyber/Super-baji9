@@ -1,0 +1,47 @@
+
+        /* ---- Performance: kill the heavy fixed background-attachment (main scroll-lag source) ---- */
+        .ambient-bg {
+            background-attachment: scroll !important;
+        }
+
+        /* ---- Bottom nav: clear selected state with a soft top pill (no glow) ---- */
+        .bottom-nav .nav-item.active::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 5px;
+            border-radius: 99px;
+            background: rgba(57, 255, 20, .85);
+            z-index: 12;
+            pointer-events: none;
+        }
+        .bottom-nav .nav-item.active:not(.center) span {
+            color: #00ff55 !important;
+            font-weight: 800 !important;
+        }
+        .bottom-nav .nav-item.active:not(.center) img {
+            transform: translateY(-2px) scale(1.08) !important;
+            filter: none !important;
+            transition: transform .2s ease !important;
+        }
+        .bottom-nav .nav-item.active.center span {
+            color: #00ff55 !important;
+        }
+        .bottom-nav .nav-item.active.center img {
+            transform: translateX(-50%) translateY(-3px) scale(1.05) !important;
+        }
+        .bottom-nav .nav-item.active {
+            color: #ffffff !important;
+        }
+        @media (max-width: 400px) {
+            .bottom-nav .nav-item.active::before { width: 18px; height: 4px; top: 3px; }
+        }
+
+        /* ---- Smooth scrolling / less jank ---- */
+        .game-card::after { will-change: transform; }
+        .home-banner-slider, .promo-container, .game-grid { will-change: transform; }
+        .home-header-small { transform: translateZ(0); }
+    

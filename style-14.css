@@ -1,0 +1,73 @@
+
+        /* ---- Withdrawal balance card: premium 3D ---- */
+        #page-withdrawal .wd-balance-3d {
+            background: linear-gradient(160deg, #123c2b 0%, #0a1c12 55%, #06130d 100%) !important;
+            border: 1px solid rgba(0, 255, 85, 0.25) !important;
+            border-radius: 24px !important;
+            box-shadow:
+                0 14px 26px rgba(0, 0, 0, .45),
+                0 4px 8px rgba(0, 0, 0, .28),
+                inset 0 2px 0 rgba(255, 255, 255, .10) !important;
+            transform: perspective(700px) rotateX(4deg) translateY(-2px) !important;
+            position: relative !important;
+            overflow: hidden !important;
+        }
+        #page-withdrawal .wd-balance-3d h3 {
+            color: #00e07a !important;
+            letter-spacing: .5px;
+        }
+
+        /* ---- Headers fixed on scroll (home + all sub-pages) ---- */
+        .home-header-small {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 150 !important;
+        }
+        .dep-header,
+        .neon-gold-header,
+        .acc-page-header {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 140 !important;
+        }
+
+        /* ---- Smooth scrolling (no lag) ----
+           NOTE: overflow-x must be 'clip' (not 'hidden') on ancestors so that
+           position:sticky headers keep working while scrolling. ---- */
+        html, body { overflow-x: clip !important; }
+        body { -webkit-overflow-scrolling: touch; }
+        .view-page { overflow-x: clip !important; }
+        #homeWrapper { overflow-x: clip !important; }
+        #overlay, #overlayDeposit, #app-download-popup { contain: layout paint; }
+
+        /* ---- Header shine: separate gentle shines on the LOGO and the BALANCE ---- */
+        .home-header-small .header-left,
+        .home-header-small .user-info-h {
+            position: relative !important;
+            overflow: hidden !important;
+        }
+        .home-header-small .header-left::after,
+        .home-header-small .user-info-h::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 55%;
+            left: 0;
+            pointer-events: none;
+            background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, .22) 50%, transparent 100%);
+            transform: translateX(-170%) skewX(-18deg);
+            opacity: 0;
+            animation: ckLogoBalanceShine 4s ease-in-out infinite;
+        }
+        .home-header-small .user-info-h::after {
+            animation-delay: 1.2s !important;
+        }
+        @keyframes ckLogoBalanceShine {
+            0% { transform: translateX(-170%) skewX(-18deg); opacity: 0; }
+            7% { opacity: .9; }
+            24% { transform: translateX(320%) skewX(-18deg); opacity: 0; }
+            100% { transform: translateX(320%) skewX(-18deg); opacity: 0; }
+        }
+        .home-header-small .header-left img,
+        .home-header-small .user-info-h * { position: relative; z-index: 2; }
+    

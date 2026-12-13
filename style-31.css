@@ -1,0 +1,1383 @@
+
+/* ============================================================================
+   BETBAJI777 — MASTER THEME
+   One system for the whole app. Replaces every earlier patch pass.
+
+   Tokens
+     ink      #120309   page floor
+     vault    #2A0710   raised floor
+     card     ruby glass over ink
+     gold     #FFD24A   primary action + headings
+     brass    #B87400   secondary metal / eyebrows
+     ruby     #E01230   destructive + "hot"
+     text     #FFF6E6 / 72% / 50%
+
+   Rules of the system
+     1. Every page uses the same floor, the same card, the same border.
+     2. Headings + money = gold. Body = cream. Secondary = 72% cream.
+     3. Primary button = gold with dark ink label. Danger = ruby.
+     4. Payment-provider logos are never recoloured.
+   ========================================================================== */
+
+:root{
+  --zx-ink:#120309;
+  --zx-ink-2:#1B0509;
+  --zx-vault:#2A0710;
+  --zx-gold:#FFD24A;
+  --zx-gold-hi:#FFE9A8;
+  --zx-gold-lo:#E8A800;
+  --zx-brass:#B87400;
+  --zx-ruby:#E01230;
+  --zx-ruby-hi:#FF5E72;
+  --zx-ruby-lo:#8E0018;
+  --zx-txt:#FFF6E6;
+  --zx-txt-2:rgba(255,246,230,.74);
+  --zx-txt-3:rgba(255,246,230,.50);
+  --zx-line:rgba(255,210,74,.22);
+  --zx-line-2:rgba(255,210,74,.40);
+
+  --zx-floor:linear-gradient(172deg,#1B0509 0%,#340810 46%,#120309 100%);
+  --zx-card:linear-gradient(152deg,rgba(160,14,38,.20) 0%,rgba(42,7,16,.72) 62%,rgba(18,3,9,.86) 100%);
+  --zx-raise:linear-gradient(152deg,rgba(190,18,44,.26) 0%,rgba(48,8,18,.80) 100%);
+  --zx-gold-btn:linear-gradient(180deg,#FFE9A8 0%,#FFD24A 32%,#E8A800 72%,#B87400 100%);
+  --zx-ruby-btn:linear-gradient(180deg,#FF5E72 0%,#E01230 44%,#8E0018 100%);
+  --zx-shadow:0 10px 26px rgba(0,0,0,.45);
+  --zx-shadow-lg:0 20px 46px rgba(0,0,0,.58);
+
+  /* legacy variables the original stylesheet reads */
+  --premium-black:#120309 !important;
+  --neon-green:#FFD24A !important;
+  --neon-red:#FF5E72 !important;
+  --text-light:#FFF6E6 !important;
+  --glass-border:rgba(255,210,74,.22) !important;
+  --input-bg:rgba(255,210,74,.05) !important;
+  --input-border:rgba(255,210,74,.26) !important;
+  --bg-card:rgba(42,7,16,.72) !important;
+  --primary-gold:#FFD24A !important;
+  --btn-green:#E01230 !important;
+  --btn-border:#FFD24A !important;
+}
+
+/* ══════════════════════════ 1 · FLOOR ══════════════════════════ */
+
+html body{background-color:var(--zx-ink) !important;color:var(--zx-txt) !important;}
+
+html body .ambient-bg{
+  background:
+    linear-gradient(135deg, rgba(18,3,9,.92) 0%, rgba(52,8,16,.90) 50%, rgba(18,3,9,.95) 100%),
+    url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat fixed !important;
+}
+html body .ambient-bg::before{
+  background:
+    radial-gradient(circle at 80% 10%, rgba(255,210,74,.16), transparent 52%),
+    radial-gradient(circle at 20% 82%, rgba(224,18,48,.20), transparent 55%) !important;
+}
+
+/* every page container sits on the same floor */
+html body .white-bg,
+html body.ck-acct-mode,
+html body.ck-acct-mode #homeWrapper,
+html body #mainDashboard,
+html body #mainDashboard.ck-acct,
+html body .ck-acct,
+html body .ck-subpage,
+html body .view-page,
+html body #page-deposit,
+html body #page-deposit-pay,
+html body #page-withdrawal,
+html body #page-link-wallet,
+html body #page-my-cards,
+html body #page-gift,
+html body #page-invite,
+html body #page-rebate,
+html body #page-inbox,
+html body #page-support,
+html body #page-security-center,
+html body #page-my-account,
+html body #page-change-password,
+html body #page-transaction-password,
+html body #page-security-question,
+html body #page-phone-verification,
+html body #page-account-record,
+html body #page-deposit-record,
+html body #page-withdrawal-record{
+  background:var(--zx-floor) !important;
+  color:var(--zx-txt) !important;
+  min-height:100vh !important;
+}
+html body .view-page.transparent-bg{background:transparent !important;}
+html body #homeView{background:transparent !important;}
+
+/* ══════════════════════════ 2 · TEXT FLOOR ══════════════════════════
+   Base colour for every descendant, so JS-generated markup is readable
+   too. Accents are re-asserted in §3 (later rules win).
+   ================================================================== */
+
+html body .ck-acct *,
+html body .ck-subpage *,
+html body #mainDashboard *,
+html body #page-deposit *,
+html body #page-deposit-pay *,
+html body #page-withdrawal *,
+html body #page-link-wallet *,
+html body #page-my-cards *,
+html body #page-gift *,
+html body #page-invite *,
+html body #page-rebate *,
+html body #page-inbox *,
+html body #page-support *,
+html body #page-security-center *,
+html body #page-my-account *,
+html body #page-change-password *,
+html body #page-transaction-password *,
+html body #page-security-question *,
+html body #page-phone-verification *,
+html body #page-account-record *,
+html body #page-deposit-record *,
+html body #page-withdrawal-record *{
+  color:var(--zx-txt) !important;
+  -webkit-text-fill-color:currentColor !important;
+}
+
+/* inline dark colours baked into the original markup */
+html body [style*="color:#000"],html body [style*="color: #000"],
+html body [style*="color:#111"],html body [style*="color: #111"],
+html body [style*="color:#222"],html body [style*="color: #222"],
+html body [style*="color:#333"],html body [style*="color: #333"],
+html body [style*="color:#444"],html body [style*="color: #444"],
+html body [style*="color:#555"],html body [style*="color: #555"],
+html body [style*="color:#666"],html body [style*="color: #666"],
+html body [style*="color:#777"],html body [style*="color: #777"],
+html body [style*="color:#888"],html body [style*="color: #888"],
+html body [style*="color:#999"],html body [style*="color: #999"],
+html body [style*="color:#1f2937"],html body [style*="color:#374151"],
+html body [style*="color:#4b5563"],html body [style*="color:#6b7280"],
+html body [style*="color:black"]{
+  color:var(--zx-txt) !important;
+}
+
+/* ══════════════════════════ 3 · TYPE HIERARCHY ══════════════════════════ */
+
+/* headings + money = gold */
+html body h1,html body h2,html body h3,html body h4,
+html body .header-title,html body .ck-head-title,html body .dep-title,
+html body .sup-card-title,html body .sup-topic,html body .sup-faq-q,
+html body .ck-sc-title,html body .pill-title,html body .popup-title,
+html body .lw-container h2,html body .lw-container h3,
+html body .mc-container h2,html body .withdraw-wallet-title,
+html body .ck-privacy-title,html body .ck-rec-title,html body .ck-sheet-head,
+html body .ck-cal-top,html body .ck-cal-date,html body .ck-uname-display,
+html body .dp-pay-amount,html body .ck-username,html body .ck-username i{
+  color:var(--zx-gold) !important;
+}
+html body .ck-balance,html body #balance-text,html body #balanceTextHome,
+html body .ck-r-val,html body .ck-rec-amt,html body .ck-rec-amt.dep,
+html body .ck-rec-amt.wd,html body .withdraw-wallet-number,
+html body .lw-balance,html body .wallet-balance,html body .dep-percent{
+  color:var(--zx-gold) !important;
+}
+
+/* secondary copy */
+html body .ck-nickname,html body .ck-joined,html body .ck-nickname i,
+html body .ck-ic-label,html body .ck-sc-sub,html body .ck-r-label,
+html body .ck-note-small,html body .ck-empty-text,html body .ck-privacy-text,
+html body .ck-sc-level,html body .ck-filter-grey,html body .ck-center-link span,
+html body .sup-faq-a,html body .dep-note,html body .info-note,
+html body .dp-bottom-alert-desc,html body label,html body small{
+  color:var(--zx-txt-2) !important;
+}
+html body .valid,html body .ck-empty,html body .empty-text,
+html body .no-data,html body [class*="no-record"]{color:var(--zx-txt-3) !important;}
+
+/* status colours — same meaning on every page */
+html body .ck-st-success,html body .status-success,html body .st-success,
+html body .ck-sc-ok,html body .ck-toast-ic.ok{color:#7CFFB0 !important;}
+html body .status-pending,html body .st-pending{color:var(--zx-gold) !important;}
+html body .status-failed,html body .st-failed,html body [class*="reject"],
+html body .dp-red-text,html body .highlight-red,html body .dp-top-warning,
+html body .dp-bottom-alert-red,html body .error-text{color:#FF9AA8 !important;}
+html body .ck-link-blue,html body .ck-center-link{color:var(--zx-gold) !important;}
+
+/* icons */
+html body i[class*="fa-"],html body .fas,html body .far,html body .fab,
+html body .fa-solid,html body .fa-regular,
+html body .ck-cal-nav i,html body .ck-sheet-head i,html body .ck-type-item i,
+html body .premium-back-btn i,html body .acc-page-header .acc-back-btn i,
+html body .ck-balance-actions i{color:var(--zx-gold) !important;}
+html body .logout-icon,html body .fa-right-from-bracket,
+html body .fa-arrow-right-from-bracket{color:var(--zx-ruby-hi) !important;}
+
+/* ══════════════════════════ 4 · SURFACES ══════════════════════════ */
+
+html body .card,
+html body #mainDashboard .card,
+html body #mainDashboard .acc-info-pill,
+html body .sup-card,html body .sup-faq-item,
+html body .ck-form,html body .ck-fi,html body .ck-sc-card,
+html body .ck-sc-item,html body .ck-sc-list,html body .ck-rebate-row,
+html body .ck-rebate-body,html body .ck-rebate-tabs,html body .ck-type-item,
+html body .ck-rec,html body .ck-row-flex,html body .ck-question-row,
+html body .ck-filter-bar,html body .ck-empty,html body .ck-tr-card,
+html body .ck-phone-prefix,html body .ck-bottom-sheet,
+html body .dep-promo-card,html body .pay-input-premium,html body .pay-body-white,
+html body #page-deposit .dep-method-card,
+html body #page-deposit .dep-channel,
+html body #page-deposit .dep-amount-btn,
+html body #page-deposit .dep-input-wrap,
+html body #page-withdrawal .lw-form-box,
+html body #page-withdrawal .wg-item,
+html body #page-withdrawal .lw-input-group,
+html body #page-withdrawal .withdraw-wallet-card,
+html body #page-link-wallet .lw-form-box,
+html body #page-link-wallet .lw-input-group,
+html body #page-my-cards .wallet-card,
+html body #page-my-cards .empty-wallet-box,
+html body .dp-pay-container,html body .dp-copy-box,
+html body .wg-item,html body .withdraw-wallet-card{
+  background:var(--zx-card) !important;
+  border:1px solid var(--zx-line) !important;
+  color:var(--zx-txt) !important;
+  backdrop-filter:blur(12px) saturate(140%) !important;
+  -webkit-backdrop-filter:blur(12px) saturate(140%) !important;
+  box-shadow:var(--zx-shadow) !important;
+}
+html body .dep-section,html body .ck-grid,html body .lw-container,
+html body .mc-container,html body .promo-container{
+  background:transparent !important;border:none !important;box-shadow:none !important;
+}
+html body .dp-pay-content{background:transparent !important;}
+
+/* remaining light surfaces declared inline */
+html body [style*="background:#fff"],html body [style*="background: #fff"],
+html body [style*="background:#ffffff"],html body [style*="background: #ffffff"],
+html body [style*="background:#f5f5f5"],html body [style*="background:#f8fafc"],
+html body [style*="background:#e9ecef"],html body [style*="background:#f0fff7"],
+html body [style*="background:#e5e7eb"],html body [style*="background:#f3f4f6"],
+html body [style*="background: #0a1c12"],html body [style*="background: #1a0508"],
+html body #w-dynamic-area div[style*="background: #0a1c12"],
+html body #w-dynamic-area div[style*="background: #1a0508"],
+html body #page-withdrawal .lw-container > div[style*="background: #0a1c12"]{
+  background:var(--zx-card) !important;
+  border-color:var(--zx-line) !important;
+  color:var(--zx-txt) !important;
+}
+
+/* selected / active — one ruby treatment everywhere */
+html body #page-deposit .dep-method-card.active,
+html body #page-deposit .dep-channel.active,
+html body #page-deposit .dep-amount-btn.active,
+html body #page-withdrawal .wg-item.active,
+html body #page-withdrawal .wg-item.green-active,
+html body .wg-item.green-active,
+html body .ck-type-item.active,html body .ck-rebate-tab.active,
+html body .sup-chip.active,html body .game-platform-item.active{
+  background:var(--zx-raise) !important;
+  border:1.5px solid var(--zx-gold) !important;
+  color:var(--zx-txt) !important;
+  box-shadow:0 0 0 3px rgba(255,210,74,.12),0 0 18px rgba(224,18,48,.28) !important;
+}
+html body .ck-rebate-tab{color:var(--zx-txt-2) !important;}
+html body .game-platform-item.active span{color:var(--zx-gold) !important;}
+html body .game-platform-item.active::after{background-color:var(--zx-gold) !important;}
+html body .game-platform-section{
+  background:linear-gradient(180deg,rgba(56,8,18,.72),rgba(20,3,9,.80)) !important;
+  border-top:1px solid var(--zx-line) !important;
+  border-bottom:1px solid var(--zx-line) !important;
+}
+html body .game-platform-item span{color:var(--zx-txt-2) !important;}
+html body .game-platform-thumb{background-color:var(--zx-gold) !important;}
+
+/* ══════════════════════════ 5 · INPUTS ══════════════════════════ */
+
+html body .input-group-auth,html body .lw-input-group,html body .dep-input-wrap,
+html body .ck-fi,html body .ck-row-flex,html body .ck-question-row,
+html body .dp-trx-input,html body .pay-input-premium{
+  background:rgba(24,4,11,.62) !important;
+  border:1px solid var(--zx-line) !important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.34) !important;
+}
+html body .input-group-auth:focus-within,html body .lw-input-group:focus-within,
+html body .ck-fi:focus-within,html body .dep-input-wrap:focus-within{
+  border-color:var(--zx-gold) !important;
+  box-shadow:0 0 0 3px rgba(255,210,74,.12),inset 0 2px 6px rgba(0,0,0,.34) !important;
+}
+html body input,html body textarea,html body select,
+html body .ck-fi input,html body .ck-row-flex input,html body .ck-question-row input,
+html body .dp-trx-input{color:var(--zx-txt) !important;background-color:transparent !important;}
+html body input::placeholder,html body textarea::placeholder{color:rgba(255,224,175,.42) !important;}
+html body select{background-color:var(--zx-vault) !important;border:1px solid var(--zx-line) !important;}
+html body option{background-color:var(--zx-vault) !important;color:var(--zx-txt) !important;}
+html body .input-icon,html body .toggle-pw-auth,html body .ck-fic,html body .ck-feye{
+  color:var(--zx-gold) !important;
+}
+
+/* ══════════════════════════ 6 · BUTTONS ══════════════════════════
+   Primary = gold. Danger/logout = ruby. Quiet = outlined. No greens.
+   ============================================================== */
+
+html body .auth-btn,
+html body .ck-submit,
+html body .acc-action-btn,
+html body .fab-add,
+html body #submit-wallet-btn,
+html body .app-btn,
+html body .popup-btn,
+html body .btn-deposit,
+html body .bonus-cta,
+html body .btn-dep-cta,
+html body .h-action-btn,
+html body .premium-back-btn,
+html body .acc-page-header .acc-back-btn,
+html body #dep-promo-bind-btn,
+html body .ck-egg-claim,
+html body .trx-edit-btn,
+html body .google-fallback-btn,
+html body .pay-verify-btn.bkash,
+html body .pay-verify-btn.nagad,
+html body #page-deposit .dep-next-footer.active,
+html body .dp-submit-btn.active:not(:disabled){
+  background:var(--zx-gold-btn) !important;
+  color:#3A0009 !important;
+  border:1px solid rgba(255,246,210,.72) !important;
+  text-shadow:none !important;
+  box-shadow:0 6px 16px rgba(184,116,0,.34) !important;
+  animation:none !important;
+}
+html body .auth-btn i,html body .ck-submit i,html body .acc-action-btn i,
+html body .fab-add i,html body #submit-wallet-btn i,html body .h-action-btn i,
+html body .premium-back-btn i,html body .premium-back-btn .back-label,
+html body .acc-back-btn i,html body .acc-back-btn .back-label,
+html body #dep-promo-bind-btn i,html body .app-btn svg,
+html body #page-deposit .dep-next-footer.active i{
+  color:#3A0009 !important;fill:#3A0009 !important;
+}
+
+/* danger / withdraw / logout */
+html body .h-action-btn.wd-red,
+html body .btn-cta,
+html body .ck-tr-close-bottom,
+html body .ck-egg-close-bottom,
+html body .logout-btn{
+  background:var(--zx-ruby-btn) !important;
+  color:var(--zx-txt) !important;
+  border:1px solid var(--zx-line-2) !important;
+  box-shadow:0 6px 16px rgba(224,18,48,.30) !important;
+}
+html body .h-action-btn.wd-red i{color:var(--zx-gold) !important;}
+
+/* disabled / quiet */
+html body #page-deposit .dep-next-footer,
+html body .dp-submit-btn{
+  background:rgba(30,5,13,.72) !important;
+  color:var(--zx-txt-3) !important;
+  border:1px solid var(--zx-line) !important;
+}
+
+/* badges */
+html body .hot-badge,html body .dep-bonus-tag,html body .message-badge,
+html body .ck-count-badge,html body .sup-chip{
+  background:linear-gradient(135deg,var(--zx-ruby),var(--zx-ruby-lo)) !important;
+  color:#FFE9B5 !important;border:1px solid var(--zx-line-2) !important;
+}
+html body .ck-count-badge{border:2px solid var(--zx-ink) !important;}
+
+/* ══════════════════════════ 7 · HEADER ══════════════════════════ */
+
+html body .home-header-small,html body .ck-head,html body .dep-header,
+html body .promo-header,html body .neon-gold-header,html body .acc-page-header,
+html body .auth-header{
+  background:linear-gradient(135deg,rgba(52,8,16,.94) 0%,rgba(120,10,28,.88) 48%,rgba(52,8,16,.95) 100%) !important;
+  backdrop-filter:blur(16px) saturate(150%) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(150%) !important;
+  border-bottom:1px solid var(--zx-line) !important;
+  box-shadow:0 4px 18px rgba(0,0,0,.45) !important;
+  padding:8px 12px !important;min-height:0 !important;
+}
+html body .ck-head-bg{background:transparent !important;}
+html body .home-header-small{
+  gap:8px !important;
+  border-bottom-left-radius:14px !important;border-bottom-right-radius:14px !important;
+}
+html body .home-header-logo{max-height:38px !important;max-width:clamp(110px,32vw,146px) !important;}
+html body .home-header-small .user-info-h{
+  background:rgba(255,210,74,.07) !important;border:1px solid var(--zx-line) !important;
+  border-radius:999px !important;padding:4px 8px !important;gap:5px !important;
+}
+html body .home-profile-icon,html body .user-avatar-h{width:26px !important;height:26px !important;}
+html body .home-header-small .hamburger{font-size:17px !important;color:var(--zx-gold) !important;}
+html body .header-title,html body .ck-head-title{font-size:16px !important;}
+html body .premium-back-btn,html body .acc-page-header .acc-back-btn{
+  padding:5px 12px !important;font-size:12.5px !important;
+}
+@media (max-width:400px){
+  html body .home-header-small{padding:5px 10px !important;}
+  html body .home-header-logo{max-height:34px !important;max-width:118px !important;}
+}
+
+/* ══════════════════════════ 8 · BOTTOM NAV ══════════════════════════
+   One look. No colour shift on tap, hover, focus or active.
+   ================================================================ */
+
+html body .bottom-nav{
+  height:58px !important;min-height:58px !important;
+  padding:0 0 4px !important;align-items:flex-end !important;
+  background:linear-gradient(180deg,rgba(96,6,22,.95) 0%,rgba(24,3,10,.97) 100%) !important;
+  background-color:transparent !important;
+  backdrop-filter:blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(160%) !important;
+  border-top:1px solid var(--zx-line) !important;
+  box-shadow:0 -4px 20px rgba(0,0,0,.5) !important;
+}
+html body .bottom-nav .center-bg{display:none !important;}
+html body .bottom-nav .nav-item,
+html body .bottom-nav .nav-item.active,
+html body .bottom-nav .nav-item:hover,
+html body .bottom-nav .nav-item:focus,
+html body .bottom-nav .nav-item:active,
+html body .bottom-nav .nav-item.center{
+  color:var(--zx-gold) !important;transform:none !important;height:auto !important;
+}
+html body .bottom-nav .nav-item::before,
+html body .bottom-nav .nav-item::after,
+html body .bottom-nav .nav-item.active::before,
+html body .bottom-nav .nav-item.active::after{content:none !important;display:none !important;}
+html body .bottom-nav .nav-item img,
+html body .bottom-nav .nav-item.active img,
+html body .bottom-nav .nav-item:hover img,
+html body .bottom-nav .nav-item:focus img,
+html body .bottom-nav .nav-item:active img,
+html body .bottom-nav .nav-item.center img,
+html body .bottom-nav .nav-item.center.active img{
+  width:34px !important;height:34px !important;
+  border-radius:11px !important;padding:5px !important;margin:0 0 3px !important;
+  object-fit:contain !important;
+  background:linear-gradient(145deg,#3A0D18,#1B0308) !important;
+  border:1px solid var(--zx-line) !important;
+  box-shadow:0 4px 10px rgba(0,0,0,.42) !important;
+  filter:sepia(1) saturate(4.4) hue-rotate(-18deg) brightness(1.04) contrast(1.05) !important;
+  transform:none !important;
+}
+html body .bottom-nav .nav-item span{font-size:10.5px !important;font-weight:700 !important;line-height:1 !important;}
+@media (max-width:400px){
+  html body .bottom-nav{height:54px !important;min-height:54px !important;}
+  html body .bottom-nav .nav-item img{width:31px !important;height:31px !important;padding:4px !important;}
+  html body .bottom-nav .nav-item span{font-size:9.5px !important;}
+}
+/* keep content clear of the bar */
+html body .ck-grid,html body .promo-container,html body .game-center-section,
+html body #page-my-cards .mc-container,html body #page-link-wallet .lw-container{
+  padding-bottom:80px !important;
+}
+html body .fab-add{bottom:calc(74px + env(safe-area-inset-bottom,0px)) !important;}
+html body #page-link-wallet #submit-wallet-btn{bottom:calc(70px + env(safe-area-inset-bottom,0px)) !important;}
+html body .floating-social,html body .floating-social.moved-down{bottom:96px !important;}
+
+/* ══════════════════════════ 9 · ACCOUNT CENTRE ══════════════════════════ */
+
+html body .ck-acct{--ak:#FFF6E6 !important;--am:rgba(255,246,230,.74) !important;}
+html body .ck-profile{
+  background:linear-gradient(140deg,rgba(214,26,58,.44) 0%,rgba(96,6,22,.80) 52%,rgba(30,4,12,.92) 100%) !important;
+  border:1px solid var(--zx-line-2) !important;
+  box-shadow:var(--zx-shadow-lg),inset 0 1px 0 rgba(255,210,74,.18) !important;
+}
+html body .ck-avatar-wrap,html body .ck-avatar{
+  border:2px solid rgba(255,210,74,.62) !important;background:rgba(255,210,74,.10) !important;
+}
+html body .ck-vip-badge{
+  background:var(--zx-gold-btn) !important;color:#3A0009 !important;
+  border:1px solid rgba(255,246,210,.7) !important;
+}
+html body .ck-vip-badge span{color:#3A0009 !important;}
+html body .ck-ribbon{background:var(--zx-gold-btn) !important;color:#3A0009 !important;}
+html body .ck-ribbon i,html body .ck-ribbon b{color:#3A0009 !important;}
+html body .ck-action{
+  background:linear-gradient(180deg,rgba(255,222,140,.18),rgba(46,7,16,.62)) !important;
+  border:1px solid var(--zx-line-2) !important;color:var(--zx-txt) !important;
+  box-shadow:var(--zx-shadow) !important;
+}
+html body .ck-action-icon{filter:none !important;}
+html body .ck-action-icon rect{fill:var(--zx-ruby-lo) !important;}
+html body .ck-action-icon polygon{fill:#5C000F !important;}
+html body .ck-action-icon circle{fill:var(--zx-gold) !important;}
+html body .ck-action-icon path{stroke:var(--zx-ruby-lo) !important;}
+html body .ck-action-icon rect[x]{fill:var(--zx-gold) !important;}
+html body .ck-divider{border-color:var(--zx-line) !important;}
+html body .ck-divider span{background:transparent !important;color:var(--zx-gold) !important;}
+html body .ck-gitem,html body .ck-icw{
+  background:transparent !important;border:none !important;box-shadow:none !important;
+}
+html body .ck-icp{
+  background:linear-gradient(150deg,#FFE9A8 0%,#FFD24A 34%,#E8A800 72%,#B87400 100%) !important;
+  border:1px solid rgba(255,246,210,.55) !important;
+  box-shadow:0 6px 14px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.32) !important;
+}
+html body .ck-icp i{color:#3A0009 !important;text-shadow:none !important;}
+html body .ck-gitem:nth-child(11) .ck-icp{
+  background:linear-gradient(150deg,var(--zx-ruby-hi),var(--zx-ruby) 45%,var(--zx-ruby-lo)) !important;
+}
+html body .ck-gitem:nth-child(11) .ck-icp i{color:#FFE9B5 !important;}
+html body .ck-sc-chev,html body .ck-sc-pen{color:var(--zx-gold) !important;}
+html body .ck-sc-item:active,html body .ck-type-item:active{
+  background:var(--zx-raise) !important;
+}
+html body .ck-calendar,html body .ck-cal-top{background:transparent !important;}
+html body .icon-box,html body #mainDashboard .icon-box,html body .ck-icw,
+html body .ck-sc-icw{
+  background:rgba(255,210,74,.09) !important;border:1px solid var(--zx-line) !important;
+  color:var(--zx-gold) !important;
+}
+
+/* side menu */
+html body .side-menu{
+  background:linear-gradient(165deg,rgba(72,8,20,.94) 0%,rgba(20,3,9,.97) 100%) !important;
+  border-right:1px solid var(--zx-line) !important;
+}
+html body .side-menu-item{border-bottom:1px solid rgba(255,210,74,.10) !important;}
+html body .side-menu-item .sm-icon{
+  background:rgba(255,210,74,.10) !important;border:1px solid var(--zx-line) !important;
+  color:var(--zx-gold) !important;
+}
+html body .sm-arrow{color:rgba(255,210,74,.55) !important;}
+html body .side-menu-drawer::before,html body .side-menu-drawer::after{
+  background:rgba(255,210,74,.10) !important;
+}
+
+/* ══════════════════════════ 10 · POPUPS · SHEETS · LOADER ══════════════════════════ */
+
+html body .popup-box,html body .pill-box,html body .bs-content,
+html body .premium-pill-card,html body .ck-bottom-sheet,html body .ck-tr-card,
+html body #app-download-popup{
+  background:linear-gradient(160deg,rgba(120,12,30,.52) 0%,rgba(24,4,11,.94) 100%) !important;
+  border:1px solid var(--zx-line) !important;
+  backdrop-filter:blur(18px) saturate(150%) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(150%) !important;
+  color:var(--zx-txt) !important;
+  box-shadow:var(--zx-shadow-lg) !important;
+}
+html body .popup-message,html body .pill-desc{color:var(--zx-txt-2) !important;}
+html body .popup-icon-container{
+  background:rgba(255,210,74,.10) !important;border:1px solid var(--zx-line) !important;
+}
+html body .popup-icon,html body .pill-icon{color:var(--zx-gold) !important;}
+html body #app-download-popup .app-pop1-tab,
+html body #app-download-popup .app-pop1-verified,
+html body #app-download-popup .app-pop1-logo{
+  background:rgba(255,210,74,.08) !important;border:1px solid var(--zx-line) !important;
+  color:var(--zx-txt) !important;
+}
+html body #app-download-popup .app-dl-text h4{color:var(--zx-gold) !important;}
+html body .toast-premium{
+  background:linear-gradient(135deg,rgba(120,12,30,.94),rgba(26,4,11,.96)) !important;
+  border:1px solid var(--zx-line) !important;color:#FFE9B5 !important;
+}
+html body .global-loader,html body #splashFrame{
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255,210,74,.16), transparent 38%),
+    radial-gradient(circle at 50% 60%, rgba(224,18,48,.20), transparent 46%),
+    linear-gradient(165deg,#1B0509 0%,#340810 45%,#120309 100%) !important;
+}
+html body .premium-loader-ring{width:74px !important;height:74px !important;}
+html body .premium-loader-ring::before{
+  background:conic-gradient(from 0deg, transparent 0 12%, #FFD24A 24%, #FF5E72 40%, transparent 54%, #E01230 72%, #FFD24A 88%, transparent 100%) !important;
+  filter:drop-shadow(0 0 16px rgba(255,210,74,.42)) !important;
+}
+html body .premium-loader-ring::after{
+  background:linear-gradient(145deg,rgba(42,7,16,.96),rgba(18,3,9,.98)) !important;
+  border:1px solid rgba(255,210,74,.14) !important;
+}
+html body .loader-logo-img{display:none !important;}
+html body .global-loader .loader-text{color:var(--zx-gold) !important;}
+
+/* ══════════════════════════ 11 · PAYMENT PAGE ══════════════════════════ */
+
+html body .dp-pay-header{
+  background:linear-gradient(135deg,var(--zx-ruby-lo) 0%,var(--zx-ruby) 55%,var(--zx-ruby-lo) 100%) !important;
+  border-bottom:1px solid var(--zx-line) !important;
+}
+html body .dp-pay-header *{color:#FFF6E6 !important;}
+html body .dp-pay-badge{background:var(--zx-gold) !important;color:#3A0009 !important;}
+html body .dp-label,html body .dp-instruction,html body .dp-number{color:var(--zx-txt) !important;}
+html body .dp-copy-btn{
+  border:1.5px solid var(--zx-gold) !important;color:var(--zx-gold) !important;
+  background:transparent !important;
+}
+html body .dp-trx-input{border:2px solid var(--zx-line-2) !important;}
+html body .dp-trx-input.filled{border-color:var(--zx-gold) !important;}
+html body .dp-lang-toggle{background:rgba(24,4,11,.62) !important;border:1px solid var(--zx-line) !important;}
+html body .dp-lang-toggle .active{background:var(--zx-gold) !important;color:#3A0009 !important;}
+html body .dep-note-red,html body .dep-note,html body .info-note{
+  background:rgba(224,18,48,.12) !important;
+  border:1px solid rgba(255,210,74,.24) !important;
+  color:#FFDCC0 !important;border-radius:14px !important;
+}
+html body #dep-promo-section{
+  background:linear-gradient(150deg,rgba(255,210,74,.10),rgba(46,7,16,.70)) !important;
+  border:1px solid var(--zx-line) !important;
+}
+html body #dep-promo-percent,html body #dep-promo-percent2,
+html body #dep-promo-bonus-amt{color:var(--zx-gold) !important;}
+
+/* provider logos keep their brand colours */
+html body .dp-method-logo-circle,html body .w-logo-box,
+html body .withdraw-wallet-logo-wrap,html body .pill-method-icon{
+  background:#ffffff !important;border:1px solid rgba(255,255,255,.5) !important;
+}
+html body #page-deposit .dep-method-card img,
+html body #page-withdrawal .wg-item img,
+html body .dp-method-logo-circle img,html body .w-logo-box img,
+html body .withdraw-wallet-logo img,html body .pay-method-banner img{
+  filter:none !important;
+}
+
+/* ══════════════════════════ 12 · AUTH ══════════════════════════ */
+
+html body #authWrapper{
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,210,74,.12), transparent 46%),
+    radial-gradient(circle at 80% 86%, rgba(224,18,48,.22), transparent 52%),
+    linear-gradient(165deg,#1B0509 0%,#340810 45%,#120309 100%) !important;
+}
+html body #authWrapper .auth-title,html body #authWrapper .title-login,
+html body #authWrapper .title-register,html body #authWrapper .forgot-link{
+  color:var(--zx-gold) !important;
+}
+html body #authWrapper .checkmark{border-color:var(--zx-gold) !important;}
+html body #authWrapper .checkmark i{color:var(--zx-gold) !important;}
+html body #authWrapper .divider-text{color:var(--zx-txt-2) !important;}
+html body #authWrapper .divider-text::before,
+html body #authWrapper .divider-text::after{background:var(--zx-line) !important;}
+html body .rex-logo .rex{background:transparent !important;}
+
+/* ══════════════════════════ 13 · TABLES · LISTS ══════════════════════════ */
+
+html body table,html body tr,html body td,html body th{
+  color:var(--zx-txt) !important;background:transparent !important;
+  border-color:rgba(255,210,74,.16) !important;
+}
+html body th{color:var(--zx-gold) !important;}
+html body tr:nth-child(even) td{background:rgba(255,210,74,.035) !important;}
+html body hr,html body .divider{border-color:var(--zx-line) !important;}
+html body ::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,var(--zx-gold),var(--zx-ruby-lo)) !important;border-radius:8px;
+}
+html body ::selection{background:rgba(224,18,48,.5);color:#FFE9B5;}
+
+/* ══════════════════════════ 14 · HOME BANNER SLIDER ══════════════════════════ */
+
+html body .home-banner-slider,html body #homeBannerSlider{
+  display:block !important;position:relative !important;
+  width:calc(100% - 24px) !important;margin:12px auto 14px !important;
+  aspect-ratio:3 / 1 !important;height:auto !important;
+  border-radius:16px !important;overflow:hidden !important;
+  border:1px solid var(--zx-line-2) !important;
+  box-shadow:var(--zx-shadow) !important;background:#12030A !important;
+}
+html body .banner-track{display:flex !important;height:100% !important;}
+html body .banner-track .banner-slide,html body .banner-track > div{
+  flex:0 0 100% !important;height:100% !important;
+}
+html body .banner-track img,html body .home-banner-slider img{
+  width:100% !important;height:100% !important;
+  object-fit:cover !important;object-position:center !important;
+  border-radius:0 !important;display:block !important;
+}
+html body .game-card{box-shadow:0 6px 16px rgba(0,0,0,.4),0 0 0 1px rgba(255,210,74,.12) !important;}
+html body .heart-icon{
+  border-color:var(--zx-gold) !important;color:var(--zx-gold) !important;
+  background:rgba(52,8,16,.6) !important;
+}
+html body .floating-gif-wrapper{
+  box-shadow:0 5px 16px rgba(0,0,0,.6),0 0 0 1.5px rgba(255,210,74,.34) !important;
+}
+
+/* ══════════════════════════ 15 · PROMOTIONS FRAME ══════════════════════════ */
+
+html body #promotionView{
+  background:var(--zx-ink) !important;padding:0 !important;overflow:hidden !important;
+}
+html body #promoFrame{
+  height:calc(100vh - 58px - env(safe-area-inset-bottom,0px)) !important;
+  min-height:420px !important;border:0 !important;display:block !important;
+  background:var(--zx-ink) !important;
+}
+@media (max-width:400px){
+  html body #promoFrame{height:calc(100vh - 54px - env(safe-area-inset-bottom,0px)) !important;}
+}
+
+/* ══════════════════════════ 16 · SCOPED EXCEPTIONS ══════════════════════════
+   Only three things live here, and nothing else in the app is affected:
+   A · deposit flow keeps its original light design
+   B · default profile portrait
+   C · VIP badge spacing
+   ========================================================================= */
+
+/* ── A · DEPOSIT: original light scheme ─────────────────────────────────── */
+html body #page-deposit,
+html body #page-deposit *,
+html body #page-deposit-pay,
+html body #page-deposit-pay *{
+  color:#111827 !important;
+  -webkit-text-fill-color:currentColor !important;
+}
+html body #page-deposit{background:#ffffff !important;}
+html body #page-deposit-pay.dp-pay-page{background:#e9ecef !important;}
+
+html body #page-deposit .dep-title,
+html body #page-deposit h1,html body #page-deposit h2,html body #page-deposit h3{
+  color:#111827 !important;
+}
+html body #page-deposit .dep-method-card,
+html body #page-deposit .dep-channel,
+html body #page-deposit .dep-amount-btn,
+html body #page-deposit .dep-input-wrap{
+  background:#ffffff !important;
+  border:1.5px solid #e5e7eb !important;
+  color:#111827 !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  box-shadow:0 6px 18px rgba(15,23,42,.06) !important;
+}
+html body #page-deposit .dep-section{
+  background:transparent !important;border:none !important;box-shadow:none !important;
+}
+html body #page-deposit .dep-method-card.active,
+html body #page-deposit .dep-channel.active,
+html body #page-deposit .dep-amount-btn.active{
+  background:#f0fff7 !important;border:2px solid #00d589 !important;
+  color:#00a96b !important;box-shadow:none !important;
+}
+html body #page-deposit .dep-input-wrap input{color:#111827 !important;}
+html body #page-deposit .dep-input-wrap input::placeholder{color:#9ca3af !important;}
+html body #page-deposit i[class*="fa-"]{color:#6b7280 !important;}
+html body #page-deposit .dep-amount-btn i{color:#ff0033 !important;}
+html body #page-deposit .dep-next-footer{
+  background:#f3f4f6 !important;color:#6b7280 !important;border:1px solid #e5e7eb !important;
+}
+html body #page-deposit .dep-next-footer.active{
+  background:#00ff55 !important;color:#000 !important;border-color:rgba(57,255,20,.3) !important;
+}
+html body #page-deposit .dep-next-footer.active i{color:#000 !important;}
+html body #page-deposit .hot-badge,html body #page-deposit .dep-bonus-tag{
+  background:#ff8c42 !important;color:#fff !important;border:none !important;
+}
+html body #page-deposit .dep-note-red,html body #page-deposit .dep-note{
+  background:#fff6f6 !important;border:1px solid #ffd7d7 !important;color:#b91c1c !important;
+}
+html body #dep-promo-section{
+  background:#fffdf5 !important;border:1px solid #f2e6c0 !important;
+}
+html body #dep-promo-section *{color:#111827 !important;}
+html body #dep-promo-percent,html body #dep-promo-percent2,
+html body #dep-promo-bonus-amt{color:#e08a00 !important;}
+html body #dep-promo-bind-btn{
+  background:#00c74a !important;color:#fff !important;border:none !important;
+  box-shadow:0 4px 12px rgba(0,199,74,.28) !important;
+}
+html body #dep-promo-bind-btn i{color:#fff !important;}
+html body .dp-pay-container{
+  background:#ffffff !important;backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;border:none !important;
+  box-shadow:0 4px 12px rgba(0,0,0,.10) !important;
+}
+html body .dp-pay-header{background:#106b38 !important;border-bottom:none !important;}
+html body .dp-pay-header *,html body .dp-pay-amount,html body .dp-pay-subtitle{color:#fff !important;}
+html body .dp-pay-badge{background:#fff !important;color:#106b38 !important;}
+html body .dp-pay-content{background:#fff !important;}
+html body .dp-label,html body .dp-instruction,html body .dp-number,
+html body .dp-bottom-alert-title{color:#000 !important;}
+html body .dp-bottom-alert-desc{color:#999 !important;}
+html body .dp-red-text,html body .highlight-red,html body .dp-top-warning,
+html body .dp-bottom-alert-red{color:#e50000 !important;}
+html body .dp-copy-box{background:#f2f4f4 !important;border:none !important;}
+html body .dp-copy-btn{
+  border:1.5px solid #106b38 !important;color:#106b38 !important;background:transparent !important;
+}
+html body .dp-trx-input{background:#fff !important;border:2px solid #e50000 !important;color:#000 !important;}
+html body .dp-trx-input.filled{border-color:#106b38 !important;}
+html body .dp-submit-btn{background:#fff !important;border:1px solid #b3b3b3 !important;color:#999 !important;}
+html body .dp-submit-btn.active:not(:disabled){
+  background:#fff !important;border-color:#000 !important;color:#000 !important;
+  box-shadow:none !important;
+}
+html body .dp-lang-toggle{background:#f2f4f4 !important;border:none !important;}
+html body .dp-lang-toggle .active{background:#fff !important;color:#000 !important;}
+
+/* ── B · DEFAULT PROFILE PORTRAIT ──────────────────────────────────────── */
+html body .ck-avatar,html body #mainAvatar{
+  background-image:url('assets/img/avatar-default.svg') !important;
+  background-size:cover !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  background-color:#2A0710 !important;
+  border:3px solid rgba(255,210,74,.72) !important;
+  box-shadow:0 3px 12px rgba(0,0,0,.35) !important;
+}
+/* a user-chosen avatar still wins */
+html body .ck-avatar[style*="url("]{background-image:inherit !important;}
+
+/* ── C · VIP BADGE ─────────────────────────────────────────────────────── */
+html body .ck-profile{padding-top:22px !important;}
+html body .ck-profile-top{margin-top:30px !important;align-items:flex-start !important;}
+html body .ck-profile-info{padding-top:2px !important;gap:5px !important;}
+html body .ck-vip-badge{
+  position:relative !important;z-index:2 !important;
+  margin:0 0 2px !important;padding:4px 13px !important;
+  line-height:1.5 !important;white-space:nowrap !important;
+  min-height:22px !important;overflow:visible !important;
+}
+html body .ck-vip-badge span{
+  display:inline-block !important;line-height:1.5 !important;
+  color:#3A0009 !important;letter-spacing:.04em !important;
+}
+/* the badge's remote crest is a dead CDN — drop it so the label centres */
+html body .ck-vip-badge img,html body #smallVipLogo,html body .ck-bg-badge{
+  display:none !important;
+}
+
+/* ══════════════════════════ 17 · HOME BACKDROP + SHINE SWEEP ══════════════════════════ */
+
+/* ── A · Stadium backdrop ───────────────────────────────────────────────
+   `background-attachment: fixed` silently fails to paint on mobile Chrome,
+   which is why the pitch had gone missing. Scroll attachment restores it.
+   ──────────────────────────────────────────────────────────────────── */
+html body .ambient-bg{
+  background-image:
+    linear-gradient(135deg, rgba(18,3,9,.88) 0%, rgba(52,8,16,.86) 50%, rgba(18,3,9,.92) 100%),
+    url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=1000&auto=format&fit=crop') !important;
+  background-size:cover,cover !important;
+  background-position:center,center !important;
+  background-repeat:no-repeat,no-repeat !important;
+  background-attachment:scroll,scroll !important;
+}
+
+/* ── B · Premium shine sweep ────────────────────────────────────────────
+   One keyframe drives every surface: game tiles, platform logos, the
+   header wordmark and the account crest. Transform + opacity only, so it
+   stays on the compositor and costs no scroll performance.
+   ──────────────────────────────────────────────────────────────────── */
+@keyframes zxShine{
+  0%,56%  {transform:translateX(-130%) skewX(-16deg);opacity:0}
+  62%     {opacity:.30}
+  82%     {transform:translateX(130%) skewX(-16deg);opacity:.18}
+  100%    {transform:translateX(130%) skewX(-16deg);opacity:0}
+}
+
+html body .game-card,
+html body .game-platform-item,
+html body .home-banner-slider,
+html body .zx-logo-shine{
+  position:relative !important;
+  overflow:hidden !important;
+  isolation:isolate !important;
+}
+
+html body .game-card::after,
+html body .game-platform-item::after,
+html body .zx-logo-shine::after{
+  content:'' !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:4 !important;
+  pointer-events:none !important;
+  border-radius:inherit !important;
+  background:linear-gradient(115deg,
+    transparent 0%, transparent 38%,
+    rgba(255,255,255,.16) 48%,
+    rgba(255,255,255,.34) 50%,
+    rgba(255,255,255,.12) 53%,
+    transparent 64%, transparent 100%) !important;
+  mix-blend-mode:screen !important;
+  transform:translateX(-130%) skewX(-16deg) !important;
+  opacity:0 !important;
+  animation:zxShine 7.5s ease-in-out infinite !important;
+}
+/* stagger so the tiles don't all flash in lockstep */
+html body .game-card:nth-child(3n+2)::after,
+html body .game-platform-item:nth-child(3n+2)::after{animation-delay:1.6s !important;}
+html body .game-card:nth-child(3n+3)::after,
+html body .game-platform-item:nth-child(3n+3)::after{animation-delay:3.2s !important;}
+/* the active platform keeps its gold ring above the sweep */
+html body .game-platform-item.active::after{
+  background:linear-gradient(115deg,
+    transparent 0%, transparent 38%,
+    rgba(255,255,255,.20) 48%,
+    rgba(255,255,255,.40) 50%,
+    rgba(255,255,255,.14) 53%,
+    transparent 64%, transparent 100%) !important;
+  border:none !important;box-shadow:none !important;
+}
+
+/* header wordmark + account crest get the same sweep */
+html body .zx-logo-shine{display:inline-block !important;line-height:0 !important;}
+html body .zx-logo-shine::after{animation-duration:6.5s !important;}
+
+@media (prefers-reduced-motion:reduce){
+  html body .game-card::after,
+  html body .game-platform-item::after,
+  html body .zx-logo-shine::after{animation:none !important;opacity:0 !important;}
+}
+
+/* ══════════════════════════ 18 · FINAL CORRECTIONS ══════════════════════════
+   A · pitch backdrop served locally (remote image was never loading)
+   B · shine sweep repaired — mix-blend-mode was cancelling it
+   C · nothing overlays the profile portrait
+   ========================================================================= */
+
+/* ── A · HOME BACKDROP ─────────────────────────────────────────────────── */
+html body .ambient-bg{
+  background-image:
+    linear-gradient(180deg, rgba(18,3,9,.90) 0%, rgba(30,6,14,.62) 34%, rgba(16,4,10,.58) 70%, rgba(12,2,7,.86) 100%),
+    url('assets/img/home-bg-pitch.jpg') !important;
+  background-size:cover,cover !important;
+  background-position:center top,center bottom !important;
+  background-repeat:no-repeat,no-repeat !important;
+  background-attachment:scroll,scroll !important;
+  background-color:#120309 !important;
+}
+html body .ambient-bg::before{
+  background:
+    radial-gradient(circle at 78% 8%, rgba(255,210,74,.14), transparent 52%),
+    radial-gradient(circle at 22% 84%, rgba(224,18,48,.16), transparent 56%) !important;
+}
+
+/* ── B · SHINE SWEEP (repaired) ────────────────────────────────────────
+   `mix-blend-mode: screen` combined with `isolation: isolate` blends the
+   highlight against the card's own transparent backdrop, which renders as
+   nothing. Both are dropped; the highlight now paints normally, and it is
+   attached to the thumbnail so it passes directly over the artwork.
+   ──────────────────────────────────────────────────────────────────── */
+html body .game-card,
+html body .game-platform-item,
+html body .zx-logo-shine{isolation:auto !important;}
+
+html body .game-card::after,
+html body .game-platform-item::after,
+html body .zx-logo-shine::after{
+  mix-blend-mode:normal !important;
+}
+
+html body .game-thumb{position:relative !important;overflow:hidden !important;}
+html body .game-thumb::after{
+  content:'' !important;
+  position:absolute !important;inset:0 !important;
+  z-index:6 !important;pointer-events:none !important;
+  border-radius:inherit !important;
+  background:linear-gradient(115deg,
+    transparent 0%, transparent 38%,
+    rgba(255,255,255,.18) 47%,
+    rgba(255,255,255,.42) 50%,
+    rgba(255,255,255,.14) 53%,
+    transparent 63%, transparent 100%) !important;
+  transform:translateX(-130%) skewX(-16deg) !important;
+  opacity:0 !important;
+  animation:zxShine 7.5s ease-in-out infinite !important;
+}
+html body .game-card:nth-child(3n+2) .game-thumb::after{animation-delay:1.6s !important;}
+html body .game-card:nth-child(3n+3) .game-thumb::after{animation-delay:3.2s !important;}
+/* `contain` would clip the moving highlight out of existence */
+html body .game-card{contain:layout style !important;}
+@media (prefers-reduced-motion:reduce){
+  html body .game-thumb::after{animation:none !important;opacity:0 !important;}
+}
+
+/* ── C · CLEAN PROFILE PORTRAIT ───────────────────────────────────────── */
+html body .ck-avatar-wrap::before,
+html body .ck-avatar-wrap::after,
+html body .ck-avatar::before,
+html body .ck-avatar::after,
+html body .ck-avatar-wrap > *:not(.ck-avatar),
+html body .ck-avatar > *,
+html body .ck-avatar img,
+html body #mainAvatar > *,
+html body .ck-bg-badge{
+  display:none !important;content:none !important;
+}
+html body .ck-avatar-wrap{overflow:visible !important;background:none !important;}
+html body .ck-avatar,html body #mainAvatar{
+  border-radius:50% !important;overflow:hidden !important;
+}
+
+/* ══════════════════════════ 19 · AVATAR FRAME + BADGE SHINE ══════════════════════════ */
+
+/* nothing draws a frame around the portrait — the SVG carries its own ring */
+html body .ck-avatar-wrap,
+html body .ck-avatar-wrap *,
+html body .ck-avatar,
+html body #mainAvatar{
+  border:none !important;
+  outline:none !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  background-color:transparent !important;
+}
+html body .ck-avatar,html body #mainAvatar{
+  width:78px !important;height:78px !important;
+  border-radius:50% !important;
+  overflow:hidden !important;
+  background-image:url('assets/img/avatar-default.svg') !important;
+  background-size:cover !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  box-shadow:0 3px 12px rgba(0,0,0,.38) !important;
+}
+html body .ck-avatar-wrap::before,
+html body .ck-avatar-wrap::after,
+html body .ck-avatar::before,
+html body .ck-avatar::after{content:none !important;display:none !important;}
+
+/* the VIP badge's built-in gleam must stay inside the pill */
+html body .ck-vip-badge{overflow:hidden !important;}
+html body .ck-vip-badge::after{border-radius:20px !important;}
+
+/* ══════════════════════════ 20 · SHINE SWEEP — ACTUALLY RUNNING ══════════════════════════
+   Cascade rule: a declaration marked !important outranks animation
+   keyframes. Earlier passes pinned `transform` and `opacity` with
+   !important, so the animation ticked but could never move anything.
+   Here the keyframes own both properties outright — no !important on
+   either — which is the only way the sweep can render.
+   ===================================================================== */
+
+@keyframes zxSweep{
+  0%   {transform:translateX(-140%) skewX(-16deg);opacity:0}
+  46%  {opacity:0}
+  54%  {opacity:.55}
+  70%  {opacity:.38}
+  86%  {transform:translateX(140%) skewX(-16deg);opacity:0}
+  100% {transform:translateX(140%) skewX(-16deg);opacity:0}
+}
+
+/* neutralise the pinned states from the earlier passes */
+html body .game-card::after,
+html body .game-platform-item::after,
+html body .zx-logo-shine::after,
+html body .game-thumb::after{
+  animation:none !important;
+  background:none !important;
+  content:none !important;
+}
+
+/* the working sweep — note: no !important on transform or opacity */
+html body .game-thumb,
+html body .game-card,
+html body .game-platform-item,
+html body .zx-logo-shine{
+  position:relative !important;
+  overflow:hidden !important;
+}
+
+html body .game-thumb::before,
+html body .game-platform-item::before,
+html body .zx-logo-shine::before{
+  content:'' !important;
+  position:absolute !important;
+  top:0 !important;
+  left:0 !important;
+  width:100% !important;
+  height:100% !important;
+  z-index:9 !important;
+  pointer-events:none !important;
+  background-image:linear-gradient(115deg,
+    rgba(255,255,255,0) 36%,
+    rgba(255,255,255,.28) 46%,
+    rgba(255,255,255,.72) 50%,
+    rgba(255,255,255,.28) 54%,
+    rgba(255,255,255,0) 64%) !important;
+  animation-name:zxSweep !important;
+  animation-duration:6s !important;
+  animation-timing-function:ease-in-out !important;
+  animation-iteration-count:infinite !important;
+  /* deliberately unmarked so the keyframes win */
+  transform:translateX(-140%) skewX(-16deg);
+  opacity:0;
+}
+
+/* stagger across the grid so it reads as a wave, not a flash */
+html body .game-card:nth-child(4n+2) .game-thumb::before{animation-delay:.9s !important;}
+html body .game-card:nth-child(4n+3) .game-thumb::before{animation-delay:1.8s !important;}
+html body .game-card:nth-child(4n+4) .game-thumb::before{animation-delay:2.7s !important;}
+html body .game-platform-item:nth-child(2n)::before{animation-delay:1.4s !important;}
+html body .zx-logo-shine::before{animation-duration:5s !important;}
+
+/* `contain: paint` and `content-visibility` clip the travelling highlight */
+html body .game-card,
+html body .game-thumb{
+  contain:none !important;
+  content-visibility:visible !important;
+}
+
+@media (prefers-reduced-motion:reduce){
+  html body .game-thumb::before,
+  html body .game-platform-item::before,
+  html body .zx-logo-shine::before{animation:none !important;opacity:0;}
+}
+
+/* ══════════════════════════ 21 · SWEEP TIMING ══════════════════════════
+   One synchronised pass every 4 seconds — no per-tile stagger.
+   The highlight crosses in the last ~1.4s of each cycle, so the tiles
+   sit calm and then flash together.
+   ==================================================================== */
+
+@keyframes zxSweep{
+  0%   {transform:translateX(-140%) skewX(-16deg);opacity:0}
+  62%  {transform:translateX(-140%) skewX(-16deg);opacity:0}
+  68%  {opacity:.55}
+  82%  {opacity:.45}
+  96%  {transform:translateX(140%) skewX(-16deg);opacity:0}
+  100% {transform:translateX(140%) skewX(-16deg);opacity:0}
+}
+
+html body .game-thumb::before,
+html body .game-platform-item::before,
+html body .zx-logo-shine::before,
+html body .game-card:nth-child(4n+2) .game-thumb::before,
+html body .game-card:nth-child(4n+3) .game-thumb::before,
+html body .game-card:nth-child(4n+4) .game-thumb::before,
+html body .game-platform-item:nth-child(2n)::before{
+  animation-name:zxSweep !important;
+  animation-duration:4s !important;
+  animation-delay:0s !important;
+  animation-timing-function:ease-in-out !important;
+  animation-iteration-count:infinite !important;
+}
+
+/* ══════════════════════════ 22 · AUTH FRAME · SPLASH · IMAGE LOADING ══════════════════════════ */
+
+/* ── A · LOGIN / REGISTER FRAME ─────────────────────────────────────────
+   `.auth-logo-img` had no sizing rule at all, so the 440px wordmark drew
+   at natural size and burst the card. `100vh` also overflows on mobile
+   once the browser chrome is counted — `dvh` plus scrolling fixes it.
+   ──────────────────────────────────────────────────────────────────── */
+html body #authWrapper{
+  min-height:100vh;min-height:100dvh !important;
+  align-items:stretch !important;padding:0 !important;
+}
+html body #authWrapper .app-container{
+  width:100% !important;max-width:440px !important;
+  height:auto !important;min-height:100dvh !important;
+  justify-content:flex-start !important;
+  overflow-y:auto !important;-webkit-overflow-scrolling:touch !important;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 18px
+          calc(24px + env(safe-area-inset-bottom,0px)) !important;
+  background:rgba(24,4,11,.42) !important;
+  border:none !important;border-radius:0 !important;
+}
+html body #authWrapper .view-page{
+  min-height:0 !important;height:auto !important;
+  padding:0 !important;background:transparent !important;
+}
+html body .brand-logo{
+  text-align:center !important;margin:6px 0 10px !important;
+  display:flex !important;justify-content:center !important;
+}
+html body .zx-logo-shine{max-width:100% !important;}
+html body .auth-logo-img{
+  width:clamp(150px,52vw,220px) !important;
+  height:auto !important;max-width:100% !important;
+  display:block !important;margin:0 auto !important;
+}
+html body .auth-header{
+  background:transparent !important;border:none !important;box-shadow:none !important;
+  padding:4px 0 !important;min-height:0 !important;
+}
+html body .auth-title{margin:2px 0 14px !important;text-align:center !important;}
+html body .auth-form{width:100% !important;}
+html body .input-group-auth{
+  width:100% !important;box-sizing:border-box !important;
+  min-height:50px !important;margin-bottom:12px !important;
+}
+html body .input-group-auth input{min-width:0 !important;flex:1 1 auto !important;}
+html body .phone-prefix{flex:0 0 auto !important;}
+html body .phone-prefix img{width:20px !important;height:auto !important;}
+html body #authWrapper .auth-btn{width:100% !important;min-height:50px !important;}
+html body .auth-options{
+  display:flex !important;flex-wrap:wrap !important;gap:8px !important;
+  align-items:center !important;justify-content:space-between !important;
+}
+@media (max-height:640px){
+  html body #authWrapper .app-container{justify-content:flex-start !important;}
+  html body .auth-logo-img{width:clamp(130px,42vw,180px) !important;}
+}
+
+/* ── B · BRANDED SPLASH ────────────────────────────────────────────────── */
+html body #splashFrame{
+  position:fixed !important;inset:0 !important;z-index:99999 !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  border:0 !important;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255,210,74,.14), transparent 46%),
+    linear-gradient(168deg,#1B0509 0%,#340810 46%,#120309 100%) !important;
+  opacity:1;transition:opacity .45s ease;
+}
+html body #splashFrame.hide{opacity:0 !important;pointer-events:none !important;}
+html body .zx-splash-inner{
+  display:flex;flex-direction:column;align-items:center;gap:20px;padding:24px;
+}
+html body .zx-splash-logo{
+  width:clamp(170px,58vw,260px);height:auto;
+  filter:drop-shadow(0 8px 22px rgba(0,0,0,.6));
+  animation:zxSplashIn .7s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes zxSplashIn{
+  0%{opacity:0;transform:translateY(10px) scale(.94)}
+  100%{opacity:1;transform:none}
+}
+html body .zx-splash-bar{
+  width:clamp(150px,46vw,210px);height:4px;border-radius:99px;
+  background:rgba(255,210,74,.14);overflow:hidden;position:relative;
+}
+html body .zx-splash-bar i{
+  position:absolute;inset:0;display:block;border-radius:99px;
+  background:linear-gradient(90deg,transparent,#FFE9A8,#FFD24A,#B87400,transparent);
+  transform:translateX(-100%);
+  animation:zxSplashBar 1.15s ease-in-out infinite;
+}
+@keyframes zxSplashBar{
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(100%)}
+}
+html body .zx-splash-txt{
+  font-size:13px;letter-spacing:.06em;color:rgba(255,246,230,.66);margin:0;
+}
+@media (prefers-reduced-motion:reduce){
+  html body .zx-splash-logo,html body .zx-splash-bar i{animation:none !important;}
+  html body .zx-splash-bar i{transform:none;}
+}
+
+/* ── C · IMAGE LOADING ─────────────────────────────────────────────────
+   Tiles reserve their space and hold a shimmer until the artwork lands,
+   so the grid no longer reflows and nothing pops in blank.
+   ──────────────────────────────────────────────────────────────────── */
+html body .game-thumb{
+  background-color:#1B0509 !important;
+  background-image:linear-gradient(100deg,
+    rgba(255,210,74,.04) 20%, rgba(255,210,74,.11) 40%,
+    rgba(255,210,74,.04) 60%) !important;
+  background-size:220% 100% !important;
+  animation:zxSkeleton 1.4s ease-in-out infinite !important;
+}
+@keyframes zxSkeleton{
+  0%{background-position:120% 0}
+  100%{background-position:-120% 0}
+}
+html body .game-thumb.loaded{
+  animation:none !important;
+  background-image:none !important;
+}
+html body .game-img{
+  opacity:0;transition:opacity .32s ease;
+  background:transparent !important;
+}
+html body .game-thumb.loaded .game-img{opacity:1;}
+/* banners reserve their box too */
+html body .banner-track img{background:#1B0509 !important;}
+
+/* SUPER BAJI 9 wide header logo */
+.home-header-small .home-header-logo {
+  width: 250px !important; height: 58px !important; max-width: 250px !important;
+  object-fit: fill !important; display: block !important; flex: 0 0 auto !important;
+}
+@media (max-width: 390px) {
+  .home-header-small .home-header-logo { width: 220px !important; height: 52px !important; max-width: 220px !important; }
+}
+
+
+/* FINAL MATCH TO USER REFERENCE: clear crown + wing SUPER BAJI 9 logo */
+html body .home-header-small .header-left {
+  flex: 0 1 auto !important;
+  width: fit-content !important;
+  max-width: 46vw !important;
+  overflow: visible !important;
+}
+html body .home-header-small .home-header-logo {
+  display: block !important;
+  width: clamp(138px, 40vw, 280px) !important;
+  height: auto !important;
+  max-width: 46vw !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  filter: none !important;
+  flex: 0 1 auto !important;
+}
+@media (max-width: 400px) {
+  html body .home-header-small .home-header-logo {
+    width: clamp(130px, 40vw, 155px) !important;
+    max-width: 44vw !important;
+  }
+}
+
+
+/* Clear matching brand logo on login, registration and password reset screens */
+html body #authWrapper .auth-logo-img{
+  width:clamp(210px,64vw,270px) !important;
+  max-width:270px !important;
+  height:auto !important;
+  display:block !important;
+  margin:4px auto 14px !important;
+  object-fit:contain !important;
+  mix-blend-mode:normal !important;
+  opacity:1 !important;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.30)) !important;
+}
+
+        /* Premium artwork cards for the first five game categories */
+        .game-platform-item.premium-category {
+            flex: 0 0 19%;
+            min-width: 112px;
+            height: 140px;
+            padding: 0 !important;
+            overflow: hidden;
+            justify-content: flex-end;
+            border: 1px solid rgba(255, 211, 92, .42) !important;
+            border-radius: 17px !important;
+            background: linear-gradient(160deg, #10182d, #271b43) !important;
+            box-shadow: 0 7px 18px rgba(0,0,0,.32), inset 0 0 0 1px rgba(255,255,255,.08);
+        }
+        .game-platform-item.premium-category .game-platform-icon {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            z-index: 0;
+        }
+        .game-platform-item.premium-category .game-platform-icon img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-height: none;
+            object-fit: cover;
+        }
+        .game-platform-item.premium-category::before {
+            content: '';
+            position: absolute;
+            inset: 45% 0 0;
+            z-index: 1;
+            background: linear-gradient(180deg, transparent, rgba(5,8,22,.88));
+            pointer-events: none;
+        }
+        .game-platform-item.premium-category span {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 9px 2px 10px;
+            text-align: center;
+            color: #fff !important;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: .5px;
+            text-shadow: 0 2px 5px rgba(0,0,0,.9);
+        }
+        .game-platform-item.premium-category.active {
+            border-color: #ffd45b !important;
+            box-shadow: 0 0 0 1px rgba(255,212,91,.45), 0 8px 20px rgba(0,0,0,.4);
+        }
+        @media (max-width: 390px) {
+            .game-platform-item.premium-category { min-width: 102px; height: 132px; }
+        }
+
+
+/* Reliable built-in bottom navigation icons (no external image URLs required) */
+.bottom-nav .nav-item .nav-icon { display:block !important; width:39px !important; height:39px !important; flex:0 0 39px !important; margin:0 auto 5px !important; padding:2px !important; overflow:visible !important; background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025)) !important; border:1px solid rgba(255,255,255,.10) !important; border-radius:12px !important; box-shadow:0 3px 9px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08) !important; box-sizing:border-box !important; }
+.bottom-nav .nav-item.center .nav-icon { width:43px !important; height:43px !important; flex-basis:43px !important; margin-bottom:5px !important; background:linear-gradient(145deg,rgba(35,133,255,.22),rgba(25,70,150,.12)) !important; }
+.bottom-nav .nav-item { min-height:68px !important; gap:3px !important; }
+@media (max-width:380px) { .bottom-nav .nav-item .nav-icon { width:35px !important; height:35px !important; flex-basis:35px !important; } .bottom-nav .nav-item.center .nav-icon { width:39px !important; height:39px !important; flex-basis:39px !important; } }

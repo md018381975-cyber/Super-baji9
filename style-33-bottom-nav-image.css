@@ -1,0 +1,73 @@
+/* Bottom navigation replaced with the user's supplied banner image.
+   Five transparent hit areas preserve the original navigation actions. */
+html body nav.bottom-nav.bottom-nav-image {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 1536 / 238 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  background: #17050a url("../images/bottom-navigation.png") center / 100% 100% no-repeat !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -5px 18px rgba(0,0,0,.35) !important;
+  backdrop-filter: none !important;
+  overflow: hidden !important;
+  z-index: 2147483000 !important;
+  box-sizing: border-box !important;
+}
+html body nav.bottom-nav.bottom-nav-image .nav-item,
+html body nav.bottom-nav.bottom-nav-image .nav-item.active,
+html body nav.bottom-nav.bottom-nav-image .nav-item.center {
+  display: block !important;
+  position: relative !important;
+  flex: 1 1 20% !important;
+  width: 20% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: transparent !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transform: none !important;
+  overflow: hidden !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+html body nav.bottom-nav.bottom-nav-image .nav-item svg,
+html body nav.bottom-nav.bottom-nav-image .nav-item img,
+html body nav.bottom-nav.bottom-nav-image .nav-item::before,
+html body nav.bottom-nav.bottom-nav-image .nav-item::after {
+  display: none !important;
+  content: none !important;
+}
+html body nav.bottom-nav.bottom-nav-image .nav-item span {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+html body nav.bottom-nav.bottom-nav-image.nav-hidden {
+  display: none !important;
+  visibility: hidden !important;
+}
+@media (max-width: 420px) {
+  html body nav.bottom-nav.bottom-nav-image { aspect-ratio: 1536 / 238 !important; }
+}

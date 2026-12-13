@@ -1,0 +1,168 @@
+
+        /* ---- Copy toast: NEW green design but OLD size (small pill) and OLD
+                   animation (slides in from the right with a spring bounce) ---- */
+        .toast-premium {
+            position: fixed !important;
+            top: 20px !important;
+            right: -360px !important;
+            left: auto !important;
+            transform: none !important;
+            background: #2bb947 !important;
+            border: 1px solid rgba(255, 255, 255, .25) !important;
+            border-radius: 50px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 10px !important;
+            padding: 10px 20px !important;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: calc(100vw - 30px) !important;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, .35), 0 0 12px rgba(43, 185, 71, .22) !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+            z-index: 30000 !important;
+            pointer-events: none !important;
+        }
+        .toast-premium.show {
+            right: 20px !important;
+            pointer-events: auto !important;
+        }
+        .toast-premium #toastMessage {
+            color: #ffffff !important;
+            font-size: 13px !important;
+            font-weight: bold !important;
+            letter-spacing: .2px !important;
+            font-family: 'Roboto', 'Segoe UI', 'Noto Sans Bengali', sans-serif !important;
+            line-height: 1.2 !important;
+            white-space: nowrap !important;
+        }
+        .toast-premium .toast-close-x {
+            cursor: pointer !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            opacity: .95 !important;
+            transition: opacity .2s ease !important;
+            flex: 0 0 auto !important;
+        }
+        .toast-premium .toast-close-x svg { width: 16px !important; height: 16px !important; display: block !important; }
+        .toast-premium .toast-close-x:active { opacity: .65 !important; }
+        /* Old dark .copy-toast styling must not override the green design */
+        .toast-premium.copy-toast {
+            background: #2bb947 !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, .25) !important;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, .35), 0 0 12px rgba(43, 185, 71, .22) !important;
+        }
+        .toast-premium.copy-toast #toastMessage { color: #ffffff !important; }
+
+        /* ===== UNIFORM GAME ICON GRID ===== */
+        .game-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+            padding: 10px 12px !important;
+            row-gap: 12px !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            overflow-x: hidden !important;
+        }
+        .game-card {
+            aspect-ratio: auto !important;
+            overflow: visible !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            display: block;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            contain: none !important;
+            content-visibility: visible !important;
+        }
+        .game-card::after { display: none !important; }
+        .game-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #0f1218;
+            border: 1px solid rgba(255, 255, 255, .07);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .35);
+        }
+        .game-info {
+            padding: 5px 2px 0;
+            min-width: 0;
+            max-width: 100%;
+            text-align: center;
+            overflow: hidden;
+        }
+        .game-name {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #eef2f8;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .game-cat {
+            font-size: 8.5px;
+            font-weight: 600;
+            color: #8b97a8;
+            letter-spacing: .3px;
+            text-transform: uppercase;
+            margin-top: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .game-badge {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            z-index: 6;
+            font-size: 8px;
+            font-weight: 900;
+            letter-spacing: .5px;
+            padding: 2px 6px;
+            border-radius: 5px;
+            color: #fff;
+            line-height: 1.4;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .4);
+        }
+        .heart-icon {
+            left: auto !important;
+            right: 5px !important;
+            top: 5px !important;
+            width: 22px !important;
+            height: 22px !important;
+            font-size: 11px !important;
+        }
+        .badge-new { background: linear-gradient(135deg, #2fc36a, #14994b); }
+        .badge-hot { background: linear-gradient(135deg, #ff6a3d, #e02e12); }
+        .badge-live { background: linear-gradient(135deg, #ff3b6b, #c2103f); }
+        .badge-live::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #fff;
+            margin-right: 3px;
+            vertical-align: middle;
+            animation: liveBlink 1.2s infinite;
+        }
+        @keyframes liveBlink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+        .game-img {
+            object-fit: cover !important;
+            object-position: center !important;
+            width: 100% !important;
+            height: 100% !important;
+            border-radius: 12px !important;
+            position: relative;
+            z-index: 2;
+        }
+    

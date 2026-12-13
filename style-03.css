@@ -1,0 +1,3 @@
+
+        /* First category is intentionally inactive; admin controls game access separately. */
+        #gpScrollContainer .game-platform-item:first-child { cursor: default; opacity: .78; }

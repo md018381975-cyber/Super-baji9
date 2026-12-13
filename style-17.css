@@ -1,0 +1,41 @@
+
+        /* ---- 1) Home header: premium 3D depth (gloss top, layered shadows, raised look) ---- */
+        .home-header-small {
+            background: linear-gradient(180deg, rgba(24, 18, 52, .98) 0%, rgba(28, 21, 58, .98) 55%, rgba(9, 7, 22, .99) 100%) !important;
+            border-bottom: 1px solid rgba(168, 85, 247, .55) !important;
+            box-shadow:
+                0 12px 28px rgba(0, 0, 0, .55),
+                0 4px 10px rgba(0, 0, 0, .38),
+                inset 0 -3px 8px rgba(0, 0, 0, .42),
+                0 0 26px rgba(109, 40, 217, .16) !important;
+            border-bottom-left-radius: 18px !important;
+            border-bottom-right-radius: 18px !important;
+        }
+        .home-header-small::before {
+            content: none !important;
+        }
+
+        /* ---- 2) Sub-page headers (deposit amount / withdrawal / records / inbox / invite /
+                    gift / support / wallet link): same design & color as the home header ----
+                   (Back button & arrow icon remain exactly as they are) ---- */
+        .dep-header,
+        .neon-gold-header {
+            background: linear-gradient(135deg, rgba(11, 9, 26, .97) 0%, rgba(28, 21, 58, .97) 48%, rgba(77, 24, 142, .95) 100%) !important;
+            color: #ffffff !important;
+            border-bottom: 1px solid rgba(168, 85, 247, .45) !important;
+            border-bottom-left-radius: 20px !important;
+            border-bottom-right-radius: 20px !important;
+            box-shadow:
+                0 10px 24px rgba(0, 0, 0, .45),
+                0 3px 8px rgba(0, 0, 0, .3),
+                inset 0 2px 0 rgba(255, 255, 255, .13),
+                inset 0 -3px 8px rgba(0, 0, 0, .36) !important;
+        }
+        .dep-header .header-title,
+        .neon-gold-header .header-title {
+            color: #ffffff !important;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, .5) !important;
+            letter-spacing: .5px;
+        }
+        /* Inline-styled headers (withdrawal / support) are overridden above via !important */
+    

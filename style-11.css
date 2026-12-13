@@ -1,0 +1,221 @@
+
+/* ===== POPUP 2 — TREASURE BOX REWARD (bonus.2 design) ===== */
+#overlay { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+#overlay .popup {
+  width: min(340px, 100%);
+  max-height: min(92vh, 780px);
+  border-radius: 20px;
+  background: transparent;
+  padding: 0;
+  transform: none;
+  opacity: 1;
+  contain: none;
+}
+#overlay .popup::before, #overlay .popup::after { content: none !important; }
+#overlay .popup.bounce { animation: ckTreasurePop 0.5s cubic-bezier(0.175,0.885,0.32,1.275) both; }
+@keyframes ckTreasurePop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.ck-tr-card {
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #fff1e0 55%, #ffe4cc 100%);
+  border-radius: 20px;
+  padding: 50px 20px 28px;
+  position: relative;
+  box-shadow: 0 0 40px rgba(255,165,0,.2);
+  text-align: center;
+}
+.ck-tr-ribbon {
+  position: absolute; top: -90px; left: 50%;
+  transform: translateX(-50%);
+  width: 115%; max-width: 420px; z-index: 5;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.3));
+  pointer-events: none;
+}
+.ck-tr-chest {
+  position: relative; margin: 10px auto 26px;
+  width: 200px; height: 200px;
+  display: flex; justify-content: center; align-items: center;
+  animation: ckFloat 3s ease-in-out infinite;
+}
+@keyframes ckFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.ck-tr-glow {
+  position: absolute; width: 170px; height: 170px;
+  background: radial-gradient(circle, rgba(255,230,150,.6) 0%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+}
+.ck-tr-chest-img { max-width: 100%; max-height: 100%; position: relative; z-index: 2; }
+.ck-tr-sparkle {
+  position: absolute; background: #fff; border-radius: 50%;
+  box-shadow: 0 0 10px 3px rgba(255,255,255,.9);
+  animation: ckTwinkle 1.5s infinite alternate; z-index: 3;
+}
+@keyframes ckTwinkle { 0% { opacity:.2; transform: scale(.8); } 100% { opacity:1; transform: scale(1.3); } }
+.ck-s1 { top:25%; left:15%; width:5px; height:5px; animation-delay:0s; }
+.ck-s2 { top:15%; right:20%; width:7px; height:7px; animation-delay:.3s; }
+.ck-s3 { bottom:25%; left:20%; width:4px; height:4px; animation-delay:.6s; }
+.ck-s4 { bottom:15%; right:15%; width:6px; height:6px; animation-delay:.9s; }
+.ck-tr-claim {
+  background: linear-gradient(180deg, #FF4500 0%, #D81B1B 100%);
+  color: #FFFFFF;
+  font-family: 'Noto Sans Bengali', 'Roboto', sans-serif;
+  font-size: 19px; font-weight: 800;
+  border: 2px solid #FFD3C6; border-radius: 40px;
+  padding: 13px 30px; width: 90%; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(216,27,27,.5), inset 0 -3px 5px rgba(0,0,0,.2), inset 0 3px 5px rgba(255,255,255,.5);
+  text-shadow: 0 2px 4px rgba(0,0,0,.3);
+  position: relative; overflow: hidden;
+  animation: ckClaimPulse 2s infinite;
+}
+@keyframes ckClaimPulse { 0% { transform: scale(1); } 50% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.ck-tr-claim::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,.4) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg); animation: ckShine3 3s infinite;
+}
+@keyframes ckShine3 { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
+.ck-tr-close-top {
+  position: absolute; top: 12px; right: 12px; z-index: 10;
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 2px solid rgba(0,0,0,.25); background: rgba(255,255,255,.78);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.ck-tr-close-top svg { width: 14px; height: 14px; stroke: rgba(0,0,0,.6); stroke-width: 2.4; stroke-linecap: round; }
+.ck-tr-close-bottom {
+  margin: 24px auto 0; width: 36px; height: 36px;
+  background: #FFFFFF; border: none; border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  font-size: 18px; color: #000; font-weight: bold; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,.5);
+  transition: transform .2s;
+}
+.ck-tr-close-bottom:active { transform: scale(.9); }
+
+/* ===== POPUP 3 — GOLDEN EGG REWARD (bonus.3 design) ===== */
+#overlayDeposit { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+#overlayDeposit .deposit-popup {
+  width: min(400px, 100%);
+  background: transparent !important;
+  border-radius: 22px;
+  transform: none; opacity: 1;
+  margin: 0;
+  padding: 46px 16px 18px;
+  box-shadow: none !important;
+}
+#overlayDeposit .deposit-popup::before, #overlayDeposit .deposit-popup::after { content: none !important; }
+.overlay-deposit.active .deposit-popup { animation: ckEggPop .55s cubic-bezier(.175,.885,.32,1.275) both; }
+.overlay-deposit.closing .deposit-popup { animation: ckEggOut .28s ease-in both; }
+@keyframes ckEggPop { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes ckEggOut { from { transform: scale(1); opacity: 1; } to { transform: scale(.72); opacity: 0; } }
+.ck-egg-close-top {
+  position: absolute; top: 12px; right: 12px; z-index: 10;
+  width: 27px; height: 27px; border: 2px solid #fff; border-radius: 50%;
+  background: transparent; color: #fff;
+  display: flex; justify-content: center; align-items: center; cursor: pointer;
+}
+.ck-egg-close-top svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+.ck-egg-close-bottom {
+  margin: 14px auto 0; width: 34px; height: 34px;
+  background: #FFFFFF; border: none; border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  font-size: 17px; color: #000; font-weight: bold; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,.5);
+}
+.ck-egg-award { width: 100%; text-align: center; margin-top: -28px; }
+.ck-egg-award img { width: 80%; max-width: 300px; pointer-events: none; }
+.ck-egg-title { color: #fbd672; font-size: 15.5px; font-weight: 700; text-align: center; margin: 8px 0 14px; line-height: 1.4; }
+.ck-egg-timer { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.ck-egg-timer-label { color: #fff; font-size: 13px; display: flex; align-items: center; gap: 5px; }
+.ck-egg-timer-icon { color: #fbd672; font-size: 17px; }
+.ck-egg-tboxes { display: flex; align-items: center; gap: 5px; }
+.ck-egg-tbox { border: 1px solid #777; border-radius: 5px; color: #fff; padding: 2px 8px; text-align: center; min-width: 40px; }
+.ck-egg-tnum { font-size: 17px; font-weight: bold; display: block; }
+.ck-egg-ttxt { font-size: 9px; color: #aaa; }
+.ck-egg-colon { color: #fff; font-weight: bold; }
+.ck-egg-eggs { text-align: center; margin: 6px auto 14px; position: relative; width: 85%; max-width: 300px; }
+.ck-egg-eggs img { width: 100%; display: block; cursor: pointer; }
+.ck-egg-star {
+  position: absolute; width: 10px; height: 10px;
+  background-color: #fce38a;
+  clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+  opacity: 0; pointer-events: none; z-index: 5;
+  animation: ckEggTwinkle 1.5s infinite ease-in-out;
+}
+@keyframes ckEggTwinkle {
+  0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(45deg); filter: drop-shadow(0 0 3px #fbd672); }
+}
+.ck-egg-claim-wrap { text-align: center; margin-bottom: 14px; }
+.ck-egg-claim {
+  background: linear-gradient(180deg, #fff380 0%, #ffc107 50%, #ff9800 100%);
+  border: 1px solid #ffeb3b; border-radius: 50px;
+  padding: 9px 0; color: #a32300; font-size: 19px; font-weight: bold;
+  width: 80%; max-width: 280px; cursor: pointer;
+  box-shadow: 0 0 8px rgba(255,193,7,.4), inset 0 2px 4px rgba(255,255,255,.6);
+  text-shadow: 0 1px 1px rgba(255,255,255,.4);
+  font-family: 'Noto Sans Bengali', 'Roboto', sans-serif;
+}
+.ck-egg-progress {
+  width: 80%; max-width: 280px; margin: 0 auto 14px;
+  background-color: #2a2a2a; border: 2px solid #888888; border-radius: 20px;
+  height: 22px; display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 15px; position: relative; overflow: hidden;
+}
+.ck-egg-fill {
+  position: absolute; left: 0; top: 0; height: 100%; width: 0%;
+  background-color: #ffeb3b; box-shadow: 0 0 6px rgba(255,235,59,.5);
+  border-radius: 20px 0 0 20px; z-index: 1;
+  transition: width 2s ease-in-out;
+}
+.ck-egg-ptext { color: #fff; font-size: 13px; font-weight: bold; z-index: 2; }
+.ck-egg-list-wrap {
+  position: relative; width: 92%; height: 104px; margin: 0 auto;
+  background-image: url('https://rox-x.com/userlist.png');
+  background-size: 100% 100%; background-repeat: no-repeat; background-position: center;
+  pointer-events: none;
+}
+.ck-egg-list-inner { position: absolute; top: 23px; bottom: 23px; left: 50px; right: 42px; overflow: hidden; }
+.ck-egg-list { list-style: none; padding: 0; margin: 0; animation: ckEggScroll 20s linear infinite; }
+@keyframes ckEggScroll { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+.ck-egg-item { display: flex; justify-content: space-between; color: #fff; font-size: 12.5px; margin-bottom: 9px; }
+.ck-egg-amt { color: #fbd672; text-align: right; }
+
+/* ===== POPUP BACKGROUND BLUR (all 3 popups) ===== */
+#homeWrapper, #authWrapper { transition: filter .35s ease, -webkit-filter .35s ease; }
+body.ck-popup-blur #homeWrapper,
+body.ck-popup-blur #authWrapper {
+  filter: blur(5px);
+  -webkit-filter: blur(5px);
+}
+/* ===== NEON RED SUBMIT BUTTONS (wallet add + withdraw) — same as SUBMIT button ===== */
+#withdraw-submit-btn,
+#submit-wallet-btn {
+  background: #ff0033 !important;
+  color: #ffffff !important;
+  border: 2px solid #ff6b85 !important;
+  border-radius: 50px !important;
+  box-shadow: 0 0 22px rgba(255, 0, 51, .55), 0 4px 14px rgba(255, 0, 51, .4) !important;
+  animation: pulseActionBtnRed 2s infinite !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  font-weight: 800 !important;
+  font-family: inherit !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,.3) !important;
+  transition: transform .12s ease !important;
+}
+#withdraw-submit-btn:active,
+#submit-wallet-btn:active { transform: scale(.97) !important; }
+
+/* ===== ACCOUNT LIGHT MODE: hide neon-purple ambient bleed at scroll bottom ===== */
+body.ck-acct-mode #homeWrapper {
+  background: #f5f5f5 !important;
+}
+body.ck-acct-mode {
+  background: #f5f5f5 !important;
+}
+@media (max-width: 380px) {
+  #overlay .popup { width: min(318px, 100%); }
+  .ck-tr-ribbon { top: -70px; }
+  .ck-tr-chest { width: 170px; height: 170px; }
+  .ck-tr-card { padding-top: 40px; }
+}
